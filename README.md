@@ -5,8 +5,8 @@ This is a standalone builder for [SonicDE](https://github.com/Sonic-DE/)
 (fork of KDE with full X11 compatibility) with a Python + CMake
 superbuild pipeline.
 
-howto:
-------
+howto
+-----
 
 * install dependencies: `pip install pyyaml` and a working Qt6 + CMake 3.28+
 * fetch one Git repository: `./fetch sonic-browser-integration`
@@ -71,8 +71,8 @@ Remotes without explicit tag mappings still fetch tags using `--tags`.
     ./fetch-all --dry-run
     ./fetch-all --only sonicde/sonic-screen
 
-stale debug CMake exports:
---------------------------
+stale debug CMake exports
+-------------------------
 
 Old debug installations can leave `KF6*Targets-debug.cmake` fragments referring
 to libraries that no longer exist. Preview them on the affected build host:
@@ -92,8 +92,8 @@ Healthy debug exports are retained. Unsupported or unsafe fragments are
 reported and retained. Run it between builds and
 installations. It is not invoked automatically by `build-all`.
 
-version bumps:
---------------
+version bumps
+-------------
 
 CMake bumps and release tagging are separate operations. Both use the same
 three explicitly maintained repository lists:
@@ -192,8 +192,8 @@ and local-commit protections described above apply.
 The dependency command also supports `--list` to list repositories containing
 the variable, including repositories already at the requested version.
 
-build and system installation:
-------------------------------
+build and system installation
+-----------------------------
 
 Build everything for `/usr`, then install it to the system:
 
@@ -266,8 +266,8 @@ build:
 Both commands regenerate the shared superbuild in `build/` for their selection,
 so run `build-all` again before relying on a full-solution build tree.
 
-architecture:
--------------
+architecture
+------------
 
 The builder consists of Python scripts that parse the SonicDE solution
 and package YAML, resolve the dependency closure, and generate a CMake
@@ -282,8 +282,8 @@ superbuild using `ExternalProject_Add`.
     scripts/install.py       deploy completed CMake packages after the full build
     scripts/git-autopick     upstream sync (rebase tracker range onto master)
 
-configuration:
---------------
+configuration
+-------------
 
 The `config/sonicde/` tree is imported from the SonicDE meta-build
 workspace. The solution file (`config/sonicde/solutions/sonicde.yaml`) defines the
@@ -309,8 +309,8 @@ the stage (a distribution's KDE Frameworks, say) fails the build before
 anything is installed: its manifest is missing that dependency. Qt6 is supplied by the operating system
 and is deliberately not fetched or built.
 
-tests:
-------
+tests
+-----
 
 Run the test suite with:
 
