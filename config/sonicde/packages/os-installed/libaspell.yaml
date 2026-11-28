@@ -6,4 +6,5 @@ headers: aspell.h
 platform-packages:
     debian: libaspell-dev
     devuan: libaspell-dev
+    arch: aspell
     freebsd: aspell

@@ -215,7 +215,9 @@ Select a different final destination with:
     ./build-all --prefix /opt/sonicde --parallel 8
 
 The default destination is `/usr`, and `/usr/local` on FreeBSD, where the
-build also uses the system's LLVM 21 (`/usr/local/llvm21`).
+build also uses the system's LLVM 21 (`/usr/local/llvm21`). On Linux the build
+uses Gentoo's LLVM 21 (`/usr/lib/llvm/21`) when it's there, and otherwise the
+LLVM that `llvm-config` reports (on Arch, `/usr`).
 
 Packages are always configured for the final destination, while every
 installation during the build is redirected with `DESTDIR` under

@@ -24,7 +24,8 @@ upstream_depth: 0
 
 install-prefix: /usr
 
-# LLVM's CMake packages, for sonic-pyside (build-all/build-repo use /usr/local/llvm21/lib/cmake on FreeBSD)
+# LLVM's CMake packages, for sonic-pyside (build-all/build-repo use /usr/local/llvm21/lib/cmake on FreeBSD,
+# and llvm-config's directory elsewhere when this one isn't there, e.g. /usr/lib/cmake on Arch)
 llvm-cmake-dir: /usr/lib/llvm/21/lib64/cmake
 
 # what to build (can use packages or provides here)

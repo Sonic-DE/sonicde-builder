@@ -12,6 +12,11 @@ if [ "$(uname -s)" = FreeBSD ]; then
     CONFIG_ARGS+=(-solution-define llvm-cmake-dir=/usr/local/llvm21/lib/cmake)
 else
     INSTALL_PREFIX=/usr
+    # The solution's directory is Gentoo's; other systems (Arch: /usr/lib/cmake) ask llvm-config.
+    if [ ! -d /usr/lib/llvm/21/lib64/cmake ] && command -v llvm-config >/dev/null; then
+        LLVM_CMAKE_DIR="$(llvm-config --cmakedir)"
+        CONFIG_ARGS+=(-solution-define "llvm-cmake-dir=${LLVM_CMAKE_DIR%/llvm}")
+    fi
 fi
 BUILD_ARGS=()
 JOBS="${SONICDE_BUILD_JOBS:-}"
