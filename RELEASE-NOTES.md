@@ -172,6 +172,8 @@ first release.
 - **sonic-frameworks-keyring no longer installs `kwallet.categories`** (in `share/qlogging-categories6`): it
   logs through Sonic Logging now. Drop the file from your package's file list, and any `QT_LOGGING_RULES`
   that name the `kf.wallet.*` categories.
+- **sonic-frameworks-image-formats installs a new plugin, `kimg_apng.so`**, in Qt's `plugins/imageformats`
+  directory: it plays animated PNG pictures. Add it to your package's file list.
 
 ## 6.8.2 (November 2026)
 
