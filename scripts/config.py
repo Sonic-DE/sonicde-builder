@@ -28,7 +28,7 @@ import yaml
 PACKAGE_FIELDS = {
     "sources", "buildsystem", "build-depends", "depends", "provides",
     "type", "pkg-config", "python-modules", "commands", "headers", "cmake-packages", "cmake-packages-any", "files-any",
-    "platform-packages", "cmake-extra-args",
+    "optional", "platform-packages", "cmake-extra-args",
     "master_branch", "ref", "name", "@filename", "@basename", "@slug",
     "@PROJECT", "@SOLUTION", "source-dir", "install-prefix", "parallel",
     "@statdir", "@builddir", "@destdir", "@binary-tarball", "@binary-image",
@@ -190,6 +190,7 @@ class Package:
     cmake_packages: list[str] = field(default_factory=list)
     cmake_packages_any: list[str] = field(default_factory=list)
     files_any: list[str] = field(default_factory=list)
+    optional: bool = False
     platform_packages: dict[str, str] = field(default_factory=dict)
     platforms: list[str] = field(default_factory=list)
     cmake_extra_args: list[str] = field(default_factory=list)
@@ -404,6 +405,7 @@ class Project:
         files_any = r.get("files-any") or []
         if isinstance(files_any, str): files_any = [files_any]
         pkg.files_any = list(files_any)
+        pkg.optional = bool(r.get("optional", False))
         pp = r.get("platform-packages") or {}
         if isinstance(pp, dict):
             pkg.platform_packages = {str(k): str(v) for k, v in pp.items()}
@@ -680,6 +682,7 @@ class Project:
                 "cmake_packages": pkg.cmake_packages,
                 "cmake_packages_any": pkg.cmake_packages_any,
                 "files_any": pkg.files_any,
+                "optional": pkg.optional,
                 "platform_packages": pkg.platform_packages,
                 "cmake_extra_args": pkg.cmake_extra_args,
                 "reasons": cl.reasons.get(ident, []),

@@ -150,31 +150,36 @@ def validate_system_packages(model: dict) -> int:
         modules = pkg.get("pkg_config") or []
         if isinstance(modules, str):
             modules = [modules]
-        errors += validate_pkg_config(name, modules)
+        pkg_errors = validate_pkg_config(name, modules)
         python_modules = pkg.get("python_modules") or []
         if isinstance(python_modules, str):
             python_modules = [python_modules]
-        errors += validate_python_modules(name, python_modules)
+        pkg_errors += validate_python_modules(name, python_modules)
         commands = pkg.get("commands") or []
         if isinstance(commands, str):
             commands = [commands]
-        errors += validate_commands(name, commands)
+        pkg_errors += validate_commands(name, commands)
         headers = pkg.get("headers") or []
         if isinstance(headers, str):
             headers = [headers]
-        errors += validate_headers(name, headers)
+        pkg_errors += validate_headers(name, headers)
         cmake_packages = pkg.get("cmake_packages") or []
         if isinstance(cmake_packages, str):
             cmake_packages = [cmake_packages]
-        errors += validate_cmake_packages(name, cmake_packages)
+        pkg_errors += validate_cmake_packages(name, cmake_packages)
         cmake_packages_any = pkg.get("cmake_packages_any") or []
         if isinstance(cmake_packages_any, str):
             cmake_packages_any = [cmake_packages_any]
-        errors += validate_cmake_package_alternatives(name, cmake_packages_any)
+        pkg_errors += validate_cmake_package_alternatives(name, cmake_packages_any)
         files_any = pkg.get("files_any") or []
         if isinstance(files_any, str):
             files_any = [files_any]
-        errors += validate_files_any(name, files_any)
+        pkg_errors += validate_files_any(name, files_any)
+        # Optional packages only add features; the packages using them build without them.
+        if pkg_errors and pkg.get("optional"):
+            print(f"[{name}] optional and missing: building without it", file=sys.stderr)
+        else:
+            errors += pkg_errors
     return errors
 
 

@@ -215,9 +215,10 @@ Select a different final destination with:
     ./build-all --prefix /opt/sonicde --parallel 8
 
 The default destination is `/usr`, and `/usr/local` on FreeBSD, where the
-build also uses the system's LLVM 21 (`/usr/local/llvm21`). On Linux the build
-uses Gentoo's LLVM 21 (`/usr/lib/llvm/21`) when it's there, and otherwise the
-LLVM that `llvm-config` reports (on Arch, `/usr`).
+build also uses the system's LLVM 21 (`/usr/local/llvm21`). Elsewhere
+sonic-pyside uses any installed clang that CMake can find, trying Gentoo's
+LLVM 21 (`/usr/lib/llvm/21`) first; `-solution-define llvm-cmake-dir=<dir>`
+points it at another LLVM's CMake directory.
 
 Packages are always configured for the final destination, while every
 installation during the build is redirected with `DESTDIR` under
@@ -303,7 +304,9 @@ Only CMake and no-build packages are supported. Before anything is
 compiled, every system package is checked through what its manifest lists:
 `pkg-config`, `commands`, `headers`, `cmake-packages`, `cmake-packages-any`,
 `files-any` (any of these paths, relative ones under `/usr` and `/usr/local`)
-or `python-modules`. A system manifest that lists none of them fails. After
+or `python-modules`. A system manifest that lists none of them fails. A
+manifest marked `optional: true` (a dependency that only adds a feature, such
+as aspell or openconnect) only warns when it is missing. After
 the build, a package that found a CMake package SonicDE builds anywhere but
 the stage (a distribution's KDE Frameworks, say) fails the build before
 anything is installed: its manifest is missing that dependency. Qt6 is supplied by the operating system

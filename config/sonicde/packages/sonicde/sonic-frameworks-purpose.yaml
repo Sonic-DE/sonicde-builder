@@ -28,6 +28,7 @@ build-depends:
     - sonicde/sonic-frameworks-cmake-modules
 
 depends:
+    - sonicde/sonic-accounts-integration
     - sonicde/sonic-frameworks-barcode
     - sonicde/sonic-frameworks-core-addons
     - sonicde/sonic-frameworks-data-models

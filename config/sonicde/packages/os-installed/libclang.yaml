@@ -1,8 +1,10 @@
 provides: sys/libclang
 type: system
 
-# Found through the solution's llvm-cmake-dir (build-all/build-repo set it on FreeBSD).
-files-any: ${llvm_cmake_dir}/clang/ClangConfig.cmake
+# Found by CMake as sonic-pyside finds it: any clang, from the solution's llvm-cmake-dir
+# hint first (build-all/build-repo set it on FreeBSD), then CMake's normal search.
+cmake-packages:
+    - Clang CONFIG HINTS ${llvm_cmake_dir}/clang
 platform-packages:
     debian: libclang-dev
     devuan: libclang-dev

@@ -1,6 +1,8 @@
 provides: sys/openconnect
 type: system
 pkg-config: openconnect
+# sonic-network-manager only leaves out its OpenConnect VPN plugin without it.
+optional: true
 platform-packages:
     debian: libopenconnect-dev
     devuan: libopenconnect-dev

@@ -30,13 +30,16 @@ depends:
     - os-installed/libqalculate
     - sonicde/sonic-activities-stats
     - sonicde/sonic-daemon
+    - sonicde/sonic-exiv2-library
     - sonicde/sonic-frameworks-barcode
+    - sonicde/sonic-frameworks-file-search
     - sonicde/sonic-frameworks-keyring
     - sonicde/sonic-frameworks-qml-bridge
     - sonicde/sonic-frameworks-runner
     - sonicde/sonic-frameworks-text-editor
     - sonicde/sonic-frameworks-text-widgets
     - sonicde/sonic-frameworks-ui-components
+    - sonicde/sonic-frameworks-user-feedback
     - sonicde/sonic-interface-libraries
     - sonicde/sonic-keyboard
     - sonicde/sonic-polkit

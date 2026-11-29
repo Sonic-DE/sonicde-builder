@@ -2,6 +2,8 @@ provides: sys/libaspell
 type: system
 # aspell installs no pkg-config file.
 headers: aspell.h
+# sonic-frameworks-spell-check only leaves out its Aspell plugin without it.
+optional: true
 
 platform-packages:
     debian: libaspell-dev

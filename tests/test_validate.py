@@ -115,6 +115,15 @@ def test_files_any_accepts_any_match_and_rejects_none(tmp_path, capsys):
     assert "missing all files" in output.err
 
 
+def test_missing_optional_package_warns_but_missing_required_fails(capsys):
+    def package(optional):
+        return {"type": "system", "headers": ["sonicde-missing-header-12345.h"], "optional": optional}
+
+    assert validate_system_packages({"packages": {"os-installed/extra": package(True)}}) == 0
+    assert "optional and missing" in capsys.readouterr().err
+    assert validate_system_packages({"packages": {"os-installed/needed": package(False)}}) == 1
+
+
 def test_system_package_with_nothing_to_check_fails(capsys):
     model = {"packages": {"os-installed/unchecked": {"type": "system", "platform_packages": {"debian": "unchecked"}}}}
     assert validate_system_packages(model) == 1

@@ -51,6 +51,15 @@ first release.
 
 ### Dependency changes
 
+- **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
+  and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
+- **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out
+  the Aspell spell-check plugin and the OpenConnect VPN plugin.
+- **sonic-frameworks-purpose** and **sonic-desktop-interface** now depend on sonic-accounts-integration. Both
+  already used it when it was installed (YouTube and Nextcloud sharing, the OpenDesktop plugin); build it first.
+- **sonic-workspace** now depends on sonic-exiv2-library, sonic-frameworks-file-search and
+  sonic-frameworks-user-feedback, and **sonic-desktop-interface** on sonic-frameworks-file-search. They already
+  used these when installed; the dependency makes sure SonicDE's own copies are built first.
 - **FreeBSD (and GhostBSD) is a supported platform.** SonicDE builds there for `/usr/local`, with the system's
   Qt 6 and LLVM 21 (`/usr/local/llvm21`). `./install-deps` prints the FreeBSD package names from each
   manifest's `platform-packages`. These are left out on FreeBSD, with everything that needs only them:

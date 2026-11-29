@@ -26,8 +26,8 @@ buildsystem: cmake
 
 cmake-extra-args:
     - -DDISABLE_PYI=ON
-    - -DClang_DIR=${llvm_cmake_dir}/clang
-    - -DLLVM_DIR=${llvm_cmake_dir}/llvm
+    - -DClang_ROOT=${llvm_cmake_dir}/clang
+    - -DLLVM_ROOT=${llvm_cmake_dir}/llvm
 
 build-depends:
     - sys/libclang

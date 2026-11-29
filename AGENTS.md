@@ -344,7 +344,8 @@ module invoked by the root command scripts:
 2. **Validate** (`scripts/validate.py`): Run every check a system
    package's manifest lists (`pkg-config`, `commands`, `headers`,
    `cmake-packages`, `cmake-packages-any`, `files-any`, `python-modules`),
-   fail a system package that lists none, and configure a real C++ CMake
+   fail a system package that lists none, only warn for a missing one
+   marked `optional: true`, and configure a real C++ CMake
    probe for `find_package(Qt6 REQUIRED COMPONENTS Core)`.
 3. **Fetch** (`scripts/fetch.py`): Clone or update Git repositories from
    manifest metadata. Existing checkouts are updated without mutating
