@@ -55,6 +55,10 @@ first release.
   and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
 - **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out
   the Aspell spell-check plugin and the OpenConnect VPN plugin.
+- **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
+- **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
+- **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
+  (searching everywhere). File search works without them, more slowly; SonicDE no longer runs a file indexer.
 - **sonic-frameworks-purpose** and **sonic-desktop-interface** now depend on sonic-accounts-integration. Both
   already used it when it was installed (YouTube and Nextcloud sharing, the OpenDesktop plugin); build it first.
 - **sonic-workspace** now depends on sonic-exiv2-library, sonic-frameworks-file-search and
