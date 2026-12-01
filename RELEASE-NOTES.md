@@ -652,7 +652,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-interface-libraries | 6.6.3 | 6.6.3 |
 | sonic-keybind-daemon | 6.6.3 | 6.6.3 |
 | sonic-keyboard | 6.8.0 | 6.8.0 |
-| sonic-l10n-templates | — | translation templates, not built |
+| sonic-l10n-templates | none | translation templates, not built |
 | sonic-launcher-menu-edit | 6.7.3 | 6.7.3 |
 | sonic-login-manager | 6.6.3 | 6.6.3 |
 | sonic-mobile-interface | 6.6.5 | 6.6.5 |
@@ -662,14 +662,14 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-oxygen-icons | 6.29.0 | 6.7.4 |
 | sonic-oxygen-sounds | 6.7.3 | 6.7.3 |
 | sonic-partition-manager | 26.08.0 | 6.7.5 |
-| sonic-partition-manager-core | — | Upcoming |
+| sonic-partition-manager-core | none | Upcoming |
 | sonic-pipewire | 6.7.3 | 6.7.3 |
 | sonic-plasma5-support-library | 6.7.3 | 6.7.3 (removed in 6.7.5; last tagged 6.8.0) |
 | sonic-polkit | 0.201.1 | 6.7.3 |
 | sonic-polkit-agent | 6.7.3 | 6.7.3 |
 | sonic-power-management | 6.8.0 | 6.8.0 |
 | sonic-print-management | 6.8.0 | 6.8.0 |
-| sonic-pulseaudio-library | — | not yet released |
+| sonic-pulseaudio-library | none | not yet released |
 | sonic-pyside | 6.11.1.1 | 6.7.3 (as sonic-pyside-setup) |
 | sonic-qt-accounts-library | 1.17.1 | 6.7.3 |
 | sonic-qt-theme-bridge | 6.7.3 | 6.7.3 |
