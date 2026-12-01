@@ -32,7 +32,6 @@ depends:
     - sonicde/sonic-frameworks-auth
     - sonicde/sonic-frameworks-crash-handler
     - sonicde/sonic-frameworks-dbus
-    - sonicde/sonic-frameworks-file-search
     - sonicde/sonic-frameworks-icon-themes
     - sonicde/sonic-frameworks-io
     - sonicde/sonic-frameworks-ipc

@@ -40,6 +40,7 @@ depends:
     - sonicde/sonic-frameworks-device-integration
     - sonicde/sonic-frameworks-internationalization
     - sonicde/sonic-frameworks-io
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-notifications
     - sonicde/sonic-frameworks-settings
     - sonicde/sonic-frameworks-settings-utils

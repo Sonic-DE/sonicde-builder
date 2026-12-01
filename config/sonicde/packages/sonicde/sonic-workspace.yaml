@@ -32,8 +32,9 @@ depends:
     - sonicde/sonic-daemon
     - sonicde/sonic-exiv2-library
     - sonicde/sonic-frameworks-barcode
-    - sonicde/sonic-frameworks-file-search
+    - sonicde/sonic-frameworks-ipc
     - sonicde/sonic-frameworks-keyring
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-networkmanager
     - sonicde/sonic-frameworks-qml-bridge
     - sonicde/sonic-frameworks-quick-charts

@@ -49,6 +49,12 @@ first release.
   behind sonic-partition-manager. It needs sonic-frameworks-core-addons, sonic-frameworks-internationalization,
   sonic-frameworks-widgets-addons, sonic-polkit and, on Linux, libblkid (util-linux).
 
+### Packages removed
+
+- **sonic-frameworks-file-search** (Frameworks), SonicDE's copy of Baloo, the file indexer. Nothing in SonicDE
+  uses it any more: Ecco and the launcher search the folders themselves. Remove the package and drop it from your
+  SonicDE packages' dependency lists, together with LMDB, which only it needed. Its last release is 6.31.0.1.
+
 ### Dependency changes
 
 - **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
@@ -61,9 +67,13 @@ first release.
   (searching everywhere). File search works without them, more slowly; SonicDE no longer runs a file indexer.
 - **sonic-frameworks-purpose** and **sonic-desktop-interface** now depend on sonic-accounts-integration. Both
   already used it when it was installed (YouTube and Nextcloud sharing, the OpenDesktop plugin); build it first.
-- **sonic-workspace** now depends on sonic-exiv2-library, sonic-frameworks-file-search and
-  sonic-frameworks-user-feedback, and **sonic-desktop-interface** on sonic-frameworks-file-search. They already
-  used these when installed; the dependency makes sure SonicDE's own copies are built first.
+- **sonic-workspace** now depends on sonic-exiv2-library, sonic-frameworks-ipc, sonic-frameworks-logging and
+  sonic-frameworks-user-feedback. It already used the exiv2 and user-feedback libraries when installed; the
+  dependency makes sure SonicDE's own copies are built first. Its launcher file search runs as its own program,
+  started on demand.
+- **Baloo is no longer used:** sonic-ecco, sonic-workspace and sonic-desktop-interface no longer depend on
+  sonic-frameworks-file-search, and sonic-ecco no longer looks for baloo-widgets. sonic-ecco now requires Qt
+  Multimedia (`qt6-multimedia`) for its media previews.
 - **FreeBSD (and GhostBSD) is a supported platform.** SonicDE builds there for `/usr/local`, with the system's
   Qt 6 and LLVM 21 (`/usr/local/llvm21`). `./install-deps` prints the FreeBSD package names from each
   manifest's `platform-packages`. These are left out on FreeBSD, with everything that needs only them:
@@ -74,14 +84,10 @@ first release.
   installs the `kde` PAM service (`etc/pam.d/kde`) that uses it. At runtime on FreeBSD, sonic-workspace's
   image wallpapers need `qt6-imageformats` for WebP and TIFF pictures, and sonic-mobile-interface's screen
   recorder uses Qt Multimedia's FFmpeg backend (in `qt6-multimedia`) with `ffmpeg`'s VP9 or H.264 encoder.
-- **sonic-ecco is built without baloo-widgets** (`-DCMAKE_DISABLE_FIND_PACKAGE_KF6BalooWidgets=ON`) until SonicDE
-  has its own fork, so it never picks up your distribution's KDE copy. Build it the same way; Ecco's file search
-  and tagging integration is left out meanwhile.
-- **System libraries the builder now declares**, which these packages already used: LMDB for
-  sonic-frameworks-file-search, tesseract for sonic-screenies, libqalculate for sonic-workspace, and poppler-qt6
-  for sonic-frameworks-file-metadata (PDF metadata, left out without it). New manifests `os-installed/lmdb`,
-  `os-installed/tesseract`, `os-installed/libqalculate` and `os-installed/poppler-qt6`; check that your packages
-  depend on them.
+- **System libraries the builder now declares**, which these packages already used: tesseract for
+  sonic-screenies, libqalculate for sonic-workspace, and poppler-qt6 for sonic-frameworks-file-metadata (PDF
+  metadata, left out without it). New manifests `os-installed/tesseract`, `os-installed/libqalculate` and
+  `os-installed/poppler-qt6`; check that your packages depend on them.
 - **sonic-frameworks-io-extras**: the builder now declares the SonicDE packages it already used, among them
   sonic-frameworks-zeroconf (`KF6DNSSD`) for the SMB worker, sonic-activities and sonic-activities-stats. Make
   your package depend on SonicDE's versions of these, not your distribution's KDE Frameworks. Likewise
@@ -588,7 +594,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-frameworks-doctools | 6.25.0 | 6.6.4 |
 | sonic-frameworks-feeds | 6.29.0 | 6.7.4 |
 | sonic-frameworks-file-metadata | 6.29.0 | 6.7.4 |
-| sonic-frameworks-file-search | 6.28.0 | 6.7.3 |
+| sonic-frameworks-file-search | 6.28.0 | 6.7.3 (removed in the upcoming release; last tagged 6.31.0.1) |
 | sonic-frameworks-gui-addons | 6.25.0 | 6.6.4 |
 | sonic-frameworks-holidays | 6.29.0 | 6.7.4 |
 | sonic-frameworks-icon-themes | 6.28.0.1 | 6.7.3 |

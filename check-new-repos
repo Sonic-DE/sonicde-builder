@@ -22,7 +22,8 @@ if ! command -v gh >/dev/null 2>&1; then
     exit 0
 fi
 
-gh repo list Sonic-DE --limit 500 --json name -q '.[].name' | \
+# Archived repositories, such as retired packages, are no longer managed.
+gh repo list Sonic-DE --limit 500 --no-archived --json name -q '.[].name' | \
     sort > state/github-repos.txt 2>/dev/null || true
 
 echo "$managed" | sort > state/expected-repos.txt

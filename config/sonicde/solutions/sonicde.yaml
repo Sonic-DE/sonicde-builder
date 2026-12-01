@@ -70,7 +70,6 @@ build:
     - sonicde/sonic-frameworks-device-integration
     - sonicde/sonic-frameworks-feeds
     - sonicde/sonic-frameworks-file-metadata
-    - sonicde/sonic-frameworks-file-search
     - sonicde/sonic-frameworks-holidays
     - sonicde/sonic-frameworks-icon-themes
     - sonicde/sonic-frameworks-idle-tracker

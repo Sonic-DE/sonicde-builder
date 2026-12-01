@@ -24,10 +24,6 @@ master_branch: master
 
 buildsystem: cmake
 
-# No SonicDE baloo-widgets yet (Joe will fork it): never take a distribution's KDE copy meanwhile.
-cmake-extra-args:
-    - -DCMAKE_DISABLE_FIND_PACKAGE_KF6BalooWidgets=ON
-
 build-depends:
     - sonicde/sonic-frameworks-cmake-modules
 
@@ -40,7 +36,6 @@ depends:
     - sonicde/sonic-frameworks-dbus
     - sonicde/sonic-frameworks-device-integration
     - sonicde/sonic-frameworks-file-metadata
-    - sonicde/sonic-frameworks-file-search
     - sonicde/sonic-frameworks-gui-addons
     - sonicde/sonic-frameworks-icon-themes
     - sonicde/sonic-frameworks-internationalization
