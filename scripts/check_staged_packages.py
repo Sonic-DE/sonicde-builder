@@ -72,7 +72,7 @@ def problems(model: dict, stage_root: Path) -> list[str]:
             continue
         for package, directory in sorted(cache_directories(cache).items()):
             provided = staged.get(package) or staged.get(package.lower())
-            if provided is None:
+            if provided is None or provided == name:
                 continue
             resolved = Path(directory).resolve()
             if resolved == stage or stage in resolved.parents:

@@ -28,6 +28,7 @@ build-depends:
     - sonicde/sonic-frameworks-cmake-modules
 
 depends:
+    - sonicde/sonic-frameworks-feeds
     - sonicde/sonic-frameworks-open-collab
     - sonicde/sonic-frameworks-package
     - sonicde/sonic-frameworks-widgets-addons

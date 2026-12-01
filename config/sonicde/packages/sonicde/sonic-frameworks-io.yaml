@@ -29,6 +29,7 @@ build-depends:
     - os-installed/libmount
 
 depends:
+    - sonicde/sonic-daemon
     - sonicde/sonic-frameworks-app-info
     - sonicde/sonic-frameworks-autocomplete
     - sonicde/sonic-frameworks-bookmarks
@@ -38,6 +39,7 @@ depends:
     - sonicde/sonic-frameworks-dbus
     - sonicde/sonic-frameworks-device-integration
     - sonicde/sonic-frameworks-icon-themes
+    - sonicde/sonic-frameworks-keyring
     - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-progress-ui
     - sonicde/sonic-frameworks-windowsystem

@@ -34,7 +34,10 @@ depends:
     - sonicde/sonic-frameworks-barcode
     - sonicde/sonic-frameworks-file-search
     - sonicde/sonic-frameworks-keyring
+    - sonicde/sonic-frameworks-networkmanager
     - sonicde/sonic-frameworks-qml-bridge
+    - sonicde/sonic-frameworks-quick-charts
+    - sonicde/sonic-frameworks-quick-ui-addons
     - sonicde/sonic-frameworks-runner
     - sonicde/sonic-frameworks-text-editor
     - sonicde/sonic-frameworks-text-widgets

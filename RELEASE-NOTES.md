@@ -87,6 +87,12 @@ first release.
   your package depend on SonicDE's versions of these, not your distribution's KDE Frameworks. Likewise
   sonic-screen uses sonic-frameworks-image-formats, sonic-system-monitor sonic-frameworks-quick-charts, and
   sonic-workspace-addons sonic-frameworks-unit-conversion.
+- **More SonicDE packages the builder now declares**, which these packages already used: sonic-polkit for
+  sonic-frameworks-auth, sonic-frameworks-feeds for sonic-frameworks-addons-downloader,
+  sonic-frameworks-spell-check and sonic-frameworks-text-widgets for sonic-frameworks-xml-gui, sonic-daemon and
+  sonic-frameworks-keyring for sonic-frameworks-io, and sonic-frameworks-networkmanager,
+  sonic-frameworks-quick-charts and sonic-frameworks-quick-ui-addons for sonic-workspace. Make your packages
+  depend on SonicDE's versions of these.
 - **sonic-frameworks-doctools** now requires sonic-frameworks-logging; build it first. It installs a new
   program, `docbook2markdown6`, which turns QDoc's DocBook output for SonicDE's libraries into Markdown pages
   for the API reference on sonicde.org; add it to your package's file list. It needs no new dependencies. Its `kf.doctools.core` logging category is
