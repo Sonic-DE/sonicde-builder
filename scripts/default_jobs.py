@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Print a conservative default compiler job count for one package build."""
-import os
-from pathlib import Path
+"""Print the default compiler job count for one package build.
 
-available = 0
+CPU cores minus two, minus the jobs of builds already running (any ninja or make with its -j
+count; ninja without -j counts as all cores), so parallel builds share the machine. At least one.
+"""
+import os
+import re
+import subprocess
+
+cores = os.cpu_count() or 1
 try:
-    for line in Path("/proc/meminfo").read_text().splitlines():
-        if line.startswith("MemAvailable:"):
-            available = int(line.split()[1]) * 1024
-            break
+    commands = subprocess.run(["ps", "-axo", "args="], capture_output=True, text=True).stdout.splitlines()
 except OSError:
-    pass
-try:
-    limit = Path("/sys/fs/cgroup/memory.max").read_text().strip()
-    current = int(Path("/sys/fs/cgroup/memory.current").read_text())
-    if limit != "max":
-        available = min(available or int(limit), max(0, int(limit) - current))
-except (OSError, ValueError):
-    pass
-usable = max(0, available - 1024**3)
-memory_jobs = max(1, usable // (2 * 1024**3))
-print(max(1, min(os.cpu_count() or 1, memory_jobs, 8)))
+    commands = []
+busy = 0
+for command in commands:
+    words = command.split()
+    if not words or os.path.basename(words[0]) not in ("ninja", "make", "gmake"):
+        continue
+    jobs = re.search(r"(?:^|\s)(?:-j\s*|--jobs[= ])(\d+)", command)
+    busy += int(jobs.group(1)) if jobs else (cores if os.path.basename(words[0]) == "ninja" else 1)
+print(max(1, cores - 2 - busy))

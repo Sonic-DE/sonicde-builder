@@ -202,8 +202,8 @@ Build everything for `/usr`, then install it to the system:
 
 The meta-build schedules one package at a time so nested Ninja processes cannot
 multiply the requested concurrency. `--parallel N` controls compilation inside
-that package. Without it, the builder chooses a conservative value from available
-memory (roughly one job per 2 GiB after reserving 1 GiB, capped at eight). Set
+that package. Without it, the builder uses the number of CPU cores minus two, minus the jobs of
+builds already running (any `ninja` or `make` and its `-j` count), and at least one. Set
 `SONICDE_BUILD_JOBS=N` for a persistent override.
 
 Or build and install in one command:
