@@ -126,11 +126,58 @@ def overlay_templates(qt_docs: Path, target: Path) -> None:
     (includes / MODULE_USE.name).symlink_to(MODULE_USE)
 
 
-def discover(build_root: Path, repos: list[str] | None = None) -> list[Module]:
-    """Every module of every configured build under build_root (sorted by repo, then target)."""
+def active_builds(model: Path) -> set[str] | None:
+    """The build directory names of the packages in the resolved model, or None without a model."""
+    if not model.is_file():
+        return None
+    packages = json.loads(model.read_text())["packages"]
+    return {name.split("/", 1)[1] for name in packages if "/" in name}
+
+
+def documented_modules(model: Path, src_root: Path) -> tuple[dict[str, str], list[str]] | None:
+    """Which modules the packages in the resolved model document, from their checkouts: module name
+    (a .qdocconf file's name) -> package. Also the packages that have no checkout, whose modules are
+    unknown. None without a model."""
+    if not model.is_file():
+        return None
+    modules: dict[str, str] = {}
+    missing: list[str] = []
+    for name, package in json.loads(model.read_text())["packages"].items():
+        if not package.get("git"):
+            continue  # system packages document nothing here
+        checkout = src_root / name
+        listed = subprocess.run(["git", "-C", str(checkout), "ls-files", "*.qdocconf"],
+                                capture_output=True, text=True) if checkout.is_dir() else None
+        if listed is None or listed.returncode:
+            missing.append(name)
+            continue
+        for line in listed.stdout.splitlines():
+            modules.setdefault(Path(line).stem, name)
+    return modules, missing
+
+
+def modules_to_keep(published: set[str], built: set[str], documented: tuple[dict[str, str], list[str]] | None
+                    ) -> tuple[set[str], set[str]]:
+    """Splits the published modules this machine doesn't build into those to keep (still documented by
+    a package in the build, or impossible to tell) and those to remove (no package documents them)."""
+    unbuilt = published - built
+    if documented is None or documented[1]:
+        return unbuilt, set()
+    keep = {name for name in unbuilt if name in documented[0]}
+    return keep, unbuilt - keep
+
+
+def discover(build_root: Path, repos: list[str] | None = None, active: set[str] | None = None) -> list[Module]:
+    """Every module of every configured build under build_root (sorted by repo, then target).
+
+    With active, builds of packages no longer in the build (a retired package's old build directory)
+    are left out.
+    """
     modules = []
     for build in sorted(path for path in build_root.iterdir() if (path / "build.ninja").is_file()):
         if repos and build.name not in repos:
+            continue
+        if active is not None and build.name not in active:
             continue
         targets = subprocess.run(["ninja", "-C", str(build), "-t", "targets", "all"],
                                  capture_output=True, text=True, check=True).stdout
@@ -187,12 +234,16 @@ def run_pass(modules: list[Module], phase: str, work: Path, kde_docs: Path, jobs
                 print(f"FAILED {module.repo}/{module.name}: {error}", file=sys.stderr)
 
 
-def keep_published(names: set[str], markdown: Path, output: Path) -> None:
+def keep_published(names: set[str], markdown: Path, output: Path) -> set[str]:
     """Copies these modules' published pages back to where the next publish takes them from,
-    unless they're still there. The next conversion lists them in the shared pages again."""
+    unless they're still there, and returns the ones copied. The next conversion lists them in the
+    shared pages again."""
+    copied = set()
     for name in names:
         if (output / name).is_dir() and not (markdown / name).exists():
             shutil.copytree(output / name, markdown / name)
+            copied.add(name)
+    return copied
 
 
 def convert(modules: list[Module], work: Path, converter: str, qt_docs: Path, output: Path, result: Result) -> Path:
@@ -342,6 +393,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="Folder to replace with the reference (default: api/ in the builder's sonic-docs "
                              "checkout, src/sonicde/sonic-docs).")
     parser.add_argument("--build-root", type=Path, default=ROOT / "build" / "sonicde")
+    parser.add_argument("--model", type=Path, default=ROOT / "state" / "model.json",
+                        help="Resolved build model; only its packages are documented (default state/model.json).")
+    parser.add_argument("--src-root", type=Path, default=ROOT / "src",
+                        help="The package checkouts, to tell which modules the build's packages document "
+                             "(default src).")
     parser.add_argument("--work", type=Path, default=ROOT / "state" / "api-docs",
                         help="Indexes, DocBook, Markdown and logs (default state/api-docs).")
     parser.add_argument("--kde-docs", type=Path,
@@ -356,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.output.parent.is_dir():
         print(f"{args.output.parent} doesn't exist; run ./fetch sonic-docs first (or pass --output).", file=sys.stderr)
         return 1
-    modules = discover(args.build_root, args.repo)
+    modules = discover(args.build_root, args.repo, active_builds(args.model))
     if not modules:
         print("No ecm_generate_qdoc() modules found in the builds.", file=sys.stderr)
         return 1
@@ -404,18 +460,30 @@ def main(argv: list[str] | None = None) -> int:
 
     recorded = state.get("modules", {})
     names = {module.name for module in modules}
-    # Modules no longer built leave the reference (a --repo run keeps the others). Failed ones
-    # keep their published pages and are retried next time.
-    gone = set(recorded) - names if not args.repo else set()
+    published = {path.name for path in args.output.iterdir() if path.is_dir()} if args.output.is_dir() else set()
+    # A module this machine doesn't build only leaves the reference when no package in the build
+    # documents it any more (a retired package). Packages that are just not built here keep their
+    # pages, and so does everything when that can't be told. A --repo run keeps every other module;
+    # failed ones keep their published pages and are retried next time.
+    if args.repo:
+        kept, gone = published - names, set()
+    else:
+        kept, gone = modules_to_keep(published | set(recorded), names, documented_modules(args.model, args.src_root))
+        if kept:
+            print(f"Kept {len(kept)} modules not built here: {', '.join(sorted(kept))}")
+        if gone:
+            print(f"Removed {len(gone)} modules no package in the build documents: {', '.join(sorted(gone))}")
     for name in gone | set(result.failed):
         recorded.pop(name, None)
     for name in gone:
-        shutil.rmtree(work / "markdown" / name, ignore_errors=True)
-    published = {path.name for path in args.output.iterdir() if path.is_dir()} if args.output.is_dir() else set()
-    keep_published(published if args.repo else set(result.failed), work / "markdown", args.output)
+        for folder in ("index", "docbook", "markdown"):
+            shutil.rmtree(work / folder / name, ignore_errors=True)
+        for phase in ("prepare", "generate", "convert"):
+            (work / "logs" / f"{phase}-{name}.log").unlink(missing_ok=True)
+    copied = keep_published(kept | set(result.failed), work / "markdown", args.output)
     to_convert = names if reconvert else set(generate)
-    if gone and not to_convert:
-        to_convert = {modules[0].name}  # one conversion rewrites the contents without them
+    if (gone or copied) and not to_convert:
+        to_convert = {modules[0].name}  # one conversion rewrites the shared pages with or without them
     markdown = convert([module for module in modules if module.name in to_convert], work, converter, qt_docs,
                        args.output, result)
     for name in result.failed:

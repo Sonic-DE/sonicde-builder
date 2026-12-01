@@ -3,10 +3,12 @@
 """Tests for api_docs.py: reading ECM's QDoc commands, the two QDoc passes over shared index and
 output directories, failure handling, and replacing the published folder. QDoc and the converter
 are stand-in scripts that record how they were called."""
+import json
 import os
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -77,6 +79,77 @@ class ParseCommandTest(unittest.TestCase):
         for command in ("qdoc x.qdocconf", "cd /x && qdoc -prepare @inc.txt", "cd /x && qdoc a.qdocconf"):
             with self.assertRaises(ValueError):
                 api_docs.parse_command("repo", "Target", command)
+
+
+class DiscoverTest(unittest.TestCase):
+    """Only packages still in the build are documented: a retired package's build directory stays behind."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.builds = self.root / "build"
+        for name in ("sonic-active", "sonic-retired"):
+            (self.builds / name).mkdir(parents=True)
+            (self.builds / name / "build.ninja").write_text("")
+        self.model = self.root / "model.json"
+        self.model.write_text('{"packages": {"sonicde/sonic-active": {}, "os-installed/qt6-core": {}}}')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def queried(self, active):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(Path(command[2]).name)
+            return unittest.mock.Mock(stdout="")
+
+        with unittest.mock.patch.object(api_docs.subprocess, "run", side_effect=run):
+            api_docs.discover(self.builds, active=active)
+        return calls
+
+    def test_active_builds_are_the_package_names_of_the_model(self):
+        self.assertEqual(api_docs.active_builds(self.model), {"sonic-active", "qt6-core"})
+        self.assertIsNone(api_docs.active_builds(self.root / "missing.json"))
+
+    def test_builds_outside_the_model_are_left_out(self):
+        self.assertEqual(self.queried(api_docs.active_builds(self.model)), ["sonic-active"])
+
+    def test_without_a_model_every_build_is_read(self):
+        self.assertEqual(self.queried(None), ["sonic-active", "sonic-retired"])
+
+
+class ModulesToKeepTest(unittest.TestCase):
+    """Which published modules that aren't built here stay in the reference."""
+
+    def test_modules_a_package_still_documents_stay_and_the_others_go(self):
+        documented = ({"kdnssd": "sonicde/sonic-frameworks-zeroconf", "kconfigcore": "sonicde/sonic-frameworks-settings"}, [])
+        self.assertEqual(api_docs.modules_to_keep({"kdnssd", "kconfigcore", "baloo"}, {"kconfigcore"}, documented),
+                         ({"kdnssd"}, {"baloo"}))
+
+    def test_everything_stays_when_it_cannot_be_told(self):
+        published = {"kdnssd", "baloo"}
+        self.assertEqual(api_docs.modules_to_keep(published, set(), None), (published, set()))
+        self.assertEqual(api_docs.modules_to_keep(published, set(), ({}, ["sonicde/unfetched"])), (published, set()))
+
+    def test_documented_modules_come_from_the_checkouts_of_the_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checkout = root / "src" / "sonicde" / "sonic-x"
+            (checkout / "docs").mkdir(parents=True)
+            (checkout / "docs" / "kx.qdocconf").write_text("")
+            (checkout / "untracked.qdocconf").write_text("")
+            subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+            subprocess.run(["git", "-C", str(checkout), "add", "docs/kx.qdocconf"], check=True)
+            model = root / "model.json"
+            # A system package has no sources; a fetched package documents its tracked .qdocconf files.
+            model.write_text(json.dumps({"packages": {"sonicde/sonic-x": {"git": {"ref": "master"}},
+                                                      "sonicde/sonic-unfetched": {"git": {"ref": "master"}},
+                                                      "os-installed/qt6-core": {"type": "system"}}}))
+            documented = api_docs.documented_modules(model, root / "src")
+        self.assertEqual(documented[0], {"kx": "sonicde/sonic-x"})
+        self.assertEqual(documented[1], ["sonicde/sonic-unfetched"])
+        self.assertIsNone(api_docs.documented_modules(root / "missing.json", root / "src"))
 
 
 class QDocCommandTest(unittest.TestCase):
@@ -213,6 +286,19 @@ echo "rootPage: index" > "$out/toc.yaml"
         self.converter = write_script(self.root / "docbook2markdown6", self.converter_body)
         (self.root / "docs").mkdir()
         self.modules = [self.module("base", ""), self.module("user", "base"), self.module("other", "")]
+        # The build: a package per module, each with a checkout that holds its .qdocconf.
+        self.model = self.root / "model.json"
+        self.write_model(["base", "user", "other"])
+        for name in ("base", "user", "other"):
+            checkout = self.root / "checkouts" / "sonicde" / name
+            checkout.mkdir(parents=True)
+            (checkout / f"{name}.qdocconf").write_text("")
+            subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+            subprocess.run(["git", "-C", str(checkout), "add", f"{name}.qdocconf"], check=True)
+
+    def write_model(self, packages: list[str]) -> None:
+        self.model.write_text(json.dumps({"packages": {f"sonicde/{name}": {"git": {"ref": "master"}}
+                                                       for name in packages}}))
 
     def tearDown(self):
         self.tmpdir.cleanup()
@@ -228,7 +314,8 @@ echo "rootPage: index" > "$out/toc.yaml"
         self.calls.write_text("")
         with unittest.mock.patch.object(api_docs, "discover", return_value=self.modules):
             code = api_docs.main(["--output", str(self.root / "docs" / "api"), "--work", str(self.root / "work"),
-                                  "--kde-docs", str(self.root / "kde"), "--converter", self.converter, *extra])
+                                  "--kde-docs", str(self.root / "kde"), "--converter", self.converter,
+                                  "--model", str(self.model), "--src-root", str(self.root / "checkouts"), *extra])
         self.code = code
         return self.calls.read_text().split("\n")[:-1]
 
@@ -284,6 +371,47 @@ echo "rootPage: index" > "$out/toc.yaml"
         self.assertEqual(self.code, 1)
         self.assertTrue(published.is_file())
         self.assertTrue((self.root / "work" / "markdown" / "other" / "module.json").is_file())
+
+    def published(self) -> list[str]:
+        return sorted(p.parent.name for p in (self.root / "docs" / "api").rglob("page.md"))
+
+    def test_a_module_not_built_here_keeps_its_pages(self):
+        # A machine that only builds some packages must not drop the others' reference.
+        self.run_main()
+        self.modules = [module for module in self.modules if module.name != "other"]
+        (self.root / "src" / "base" / "notes.txt").write_text("changed\n")
+        self.run_main()
+        self.assertEqual(self.code, 0)
+        self.assertEqual(self.published(), ["base", "other", "user"])
+        # Also when the work folder lost its copy, as after a QDoc upgrade wipes it.
+        shutil.rmtree(self.root / "work" / "markdown" / "other")
+        self.run_main()
+        self.assertEqual(self.published(), ["base", "other", "user"])
+        self.assertTrue((self.root / "work" / "markdown" / "other" / "module.json").is_file())
+
+    def test_a_retired_package_leaves_the_reference(self):
+        self.run_main()
+        work = self.root / "work"
+        self.assertTrue((work / "index" / "other").is_dir())
+        self.write_model(["base", "user"])
+        self.modules = [module for module in self.modules if module.name != "other"]
+        self.run_main()
+        self.assertEqual(self.code, 0)
+        self.assertEqual(self.published(), ["base", "user"])
+        # Its index would otherwise stay among the work files ./check-api-docs reads.
+        left = [path for path in work.rglob("*") if path.name.startswith("other") or path.name.endswith("-other.log")]
+        self.assertEqual(left, [])
+
+    def test_nothing_is_removed_when_the_build_is_unknown(self):
+        self.run_main()
+        self.modules = [module for module in self.modules if module.name != "other"]
+        self.model.unlink()
+        self.run_main()
+        self.assertEqual(self.published(), ["base", "other", "user"])
+        # Nor when a package in the build has no checkout to tell what it documents.
+        self.write_model(["base", "user", "missing"])
+        self.run_main()
+        self.assertEqual(self.published(), ["base", "other", "user"])
 
     def test_a_repo_run_keeps_every_other_published_module(self):
         self.run_main()
