@@ -65,6 +65,8 @@ first release.
 - **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
 - **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
   (searching everywhere). File search works without them, more slowly; SonicDE no longer runs a file indexer.
+- **Recommended: PipeWire 1.6.10 or newer.** Older PipeWire crashes when the desktop session ends, because
+  its X11 bell module handles the closed display connection twice.
 - **sonic-frameworks-purpose** and **sonic-desktop-interface** now depend on sonic-accounts-integration. Both
   already used it when it was installed (YouTube and Nextcloud sharing, the OpenDesktop plugin); build it first.
 - **sonic-workspace** now depends on sonic-exiv2-library, sonic-frameworks-ipc, sonic-frameworks-logging and
