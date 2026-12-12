@@ -108,6 +108,7 @@ first release.
   `QT_LOGGING_RULES` that name it.
 - **sonic-frameworks-keyring** now requires sonic-frameworks-logging; build it first.
 - **sonic-frameworks-image-formats** now requires sonic-frameworks-logging; build it first.
+- **sonic-frameworks-data-views** now requires sonic-frameworks-logging; build it first.
 - **sonic-win** now uses `KToolsArea::followDecoration()`, new in sonic-frameworks-color-scheme after 6.31.0.1:
   build it against the next sonic-frameworks-color-scheme release.
 - **sonic-mobile-interface** no longer needs sonic-pipewire (KPipeWire). It now needs sonic-frameworks-logging,
@@ -197,6 +198,9 @@ first release.
 - **sonic-frameworks-keyring no longer installs `kwallet.categories`** (in `share/qlogging-categories6`): it
   logs through Sonic Logging now. Drop the file from your package's file list, and any `QT_LOGGING_RULES`
   that name the `kf.wallet.*` categories.
+- **sonic-frameworks-data-views no longer installs `kitemviews.categories`** (in `share/qlogging-categories6`):
+  it logs through Sonic Logging now. Drop the file from your package's file list, and any `QT_LOGGING_RULES`
+  that name the `kf.itemviews` category.
 - **sonic-frameworks-image-formats installs a new plugin, `kimg_apng.so`**, in Qt's `plugins/imageformats`
   directory: it plays animated PNG pictures. Add it to your package's file list.
 - **sonic-frameworks-data-views installs a new file, `qt6kf6itemviews_metatypes.json`**, in Qt's
