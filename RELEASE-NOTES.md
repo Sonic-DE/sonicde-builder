@@ -199,6 +199,8 @@ first release.
   that name the `kf.wallet.*` categories.
 - **sonic-frameworks-image-formats installs a new plugin, `kimg_apng.so`**, in Qt's `plugins/imageformats`
   directory: it plays animated PNG pictures. Add it to your package's file list.
+- **sonic-frameworks-data-views installs a new file, `qt6kf6itemviews_metatypes.json`**, in Qt's
+  `metatypes` directory (`lib64/qt6/metatypes`): add it to your package's file list.
 
 ## 6.8.2 (November 2026)
 
