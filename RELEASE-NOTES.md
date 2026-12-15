@@ -63,6 +63,8 @@ first release.
   the Aspell spell-check plugin and the OpenConnect VPN plugin.
 - **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
 - **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
+- **sonic-audio-applet-pulse** now depends on sonic-frameworks-logging. It no longer installs
+  `plasmapa.categories`; its messages go to the host program's log.
 - **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
   (searching everywhere). File search works without them, more slowly; SonicDE no longer runs a file indexer.
 - **Recommended: PipeWire 1.6.10 or newer.** Older PipeWire crashes when the desktop session ends, because
