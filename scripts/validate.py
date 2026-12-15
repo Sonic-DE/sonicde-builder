@@ -80,7 +80,8 @@ def _probe_cmake_package(package_spec: str) -> bool:
         root = Path(temporary)
         (root / "CMakeLists.txt").write_text(
             "cmake_minimum_required(VERSION 3.28)\n"
-            "project(SonicDECMakeProbe LANGUAGES CXX)\n"
+            # C as well: LLVM's config runs C checks (FindLibEdit), as consumers enabling C allow.
+            "project(SonicDECMakeProbe LANGUAGES C CXX)\n"
             "include(CMakeFindDependencyMacro)\n"
             f"find_package({package_spec} REQUIRED)\n")
         # Ninja, like the builds: CMake's default generator needs GNU make (absent on FreeBSD).

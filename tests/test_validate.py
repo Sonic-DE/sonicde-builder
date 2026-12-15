@@ -56,6 +56,16 @@ def test_cmake_probe_supplies_find_dependency_context(tmp_path, monkeypatch):
     assert validate_cmake_packages("fixture", ["FixtureDependency"]) == 0
 
 
+def test_cmake_probe_allows_c_checks_in_configs(tmp_path, monkeypatch):
+    # Package configs may run C checks, as LLVM's does through FindLibEdit.
+    package = tmp_path / "lib/cmake/FixtureCCheck"
+    package.mkdir(parents=True)
+    (package / "FixtureCCheckConfig.cmake").write_text(
+        "include(CheckIncludeFile)\ncheck_include_file(stdio.h FIXTURE_HAVE_STDIO)\nset(FixtureCCheck_FOUND TRUE)\n")
+    monkeypatch.setenv("CMAKE_PREFIX_PATH", str(tmp_path))
+    assert validate_cmake_packages("fixture", ["FixtureCCheck"]) == 0
+
+
 def test_cmake_package_alternatives_accept_first_available(capsys):
     assert validate_cmake_package_alternatives(
         "fixture", ["SonicDEMissingCMakePackage12345", "Qt6Core"]) == 0
