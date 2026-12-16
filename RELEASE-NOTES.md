@@ -59,6 +59,8 @@ first release.
 
 - **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
   and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
+- **sonic-theme-sdk** no longer uses Qt 5 Compat (`qt6-5compat`) at build time or at runtime; drop it from
+  the package's dependencies.
 - **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out
   the Aspell spell-check plugin and the OpenConnect VPN plugin.
 - **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
