@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# setup-new-repos - create the matrix's missing GitHub repositories and add them to the builder.
+set -euo pipefail
+exec python3 "$(cd "$(dirname "$0")" && pwd)/scripts/new_repos.py" "$@"

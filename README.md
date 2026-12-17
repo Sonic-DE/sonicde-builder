@@ -28,6 +28,9 @@ howto
 * cleanup failed autopick runs: `./sync-fail-cleanup --force`
 * reset trackers (recovery): `./reset-trackers --yes`
 * check for missing GitHub repos: `./check-new-repos`
+* create the package matrix's missing GitHub repos and add them to the builder:
+  `./setup-new-repos --matrix MATRIX.csv --webhook-file FILE`; it only shows what it would do
+  until you add `--yes`, and `--repo NAME` limits it to one repository (repeatable)
 * list OS packages to install: `./install-deps`
 * preview stale Frameworks debug exports: `./cleanup-stale-cmake-debug`
 * merge per-project graphify graphs: `./merge-graphs`
