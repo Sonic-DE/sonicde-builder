@@ -44,7 +44,7 @@ def world(tmp_path, monkeypatch):
     for folder in (github, upstream / "pim", root / "scripts", root / "state",
                    root / "config/sonicde/packages/sonicde", root / "config/sonicde/solutions"):
         folder.mkdir(parents=True)
-    (root / "config/repos.list").write_text("sonic-a\nsonic-z\n")
+    (root / "config/repos.list").write_text("sonic-x\nsonic-a\nsonic-z\n")
     (root / "scripts/version-repos-system.list").write_text("# System\nsonic-a\nsonic-z\n")
     (root / new_repos.SOLUTION).write_text(
         "name: x\nbuild:\n    - 3rdparty/q\n    - sonicde/sonic-a\n    - sonicde/sonic-z\n\nenv:\n    A: b\n")
@@ -104,7 +104,7 @@ def test_sets_up_a_missing_repository(world, capsys):
     tip = git("rev-parse", "release/1.2", cwd=upstream / "pim/kmail.git")
     for branch in ("master", "tracking/release-1.2"):
         assert git("rev-parse", branch, cwd=github / "sonic-mail.git") == tip
-    assert (root / "config/repos.list").read_text().split() == ["sonic-a", "sonic-mail", "sonic-z"]
+    assert (root / "config/repos.list").read_text().split() == ["sonic-x", "sonic-a", "sonic-mail", "sonic-z"]
     assert "    - sonicde/sonic-a\n    - sonicde/sonic-mail\n    - sonicde/sonic-z\n\nenv:" in \
         (root / new_repos.SOLUTION).read_text()
     assert "sonic-mail" in (root / "scripts/version-repos-system.list").read_text()

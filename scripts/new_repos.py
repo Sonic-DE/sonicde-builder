@@ -139,14 +139,14 @@ def release_list(url: str, branch: str) -> str | None:
 
 
 def insert_sorted(path: Path, line: str, start: int = 0, end: int | None = None, prefix: str = "") -> None:
-    """Add a line before the first later one that starts with prefix, inside lines[start:end]."""
+    """Add a line after the last smaller one that starts with prefix, inside lines[start:end]."""
     lines = path.read_text().splitlines()
     section = [i for i in range(start, len(lines) if end is None else end)
                if lines[i].startswith(prefix) and lines[i].strip() and not lines[i].lstrip().startswith("#")]
     if any(lines[i] == line for i in section):
         return
-    after = [i for i in section if lines[i] > line]
-    position = after[0] if after else (section[-1] + 1 if section else len(lines))
+    smaller = [i for i in section if lines[i] < line]
+    position = smaller[-1] + 1 if smaller else (section[0] if section else len(lines))
     lines.insert(position, line)
     path.write_text("\n".join(lines) + "\n")
 
