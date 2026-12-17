@@ -122,7 +122,8 @@ first release.
 - **sonic-frameworks-io** now requires sonic-frameworks-logging; build it first. The password server's
   `kf.kio.kpasswdserver` logging category is gone (it logs through Sonic Logging now), so drop any
   `QT_LOGGING_RULES` that name it.
-- **sonic-frameworks-keyring** now requires sonic-frameworks-logging; build it first.
+- **sonic-frameworks-keyring** now requires sonic-frameworks-logging and sonic-frameworks-ipc; build them first.
+  It installs a new development header, `KF6/KWallet/KeyringIpc.h`.
 - **sonic-frameworks-image-formats** now requires sonic-frameworks-logging; build it first.
 - **sonic-frameworks-data-views** now requires sonic-frameworks-logging; build it first.
 - **sonic-win** now uses `KToolsArea::followDecoration()`, new in sonic-frameworks-color-scheme after 6.31.0.1:

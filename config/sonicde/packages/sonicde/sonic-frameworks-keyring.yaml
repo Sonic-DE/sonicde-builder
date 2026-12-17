@@ -29,6 +29,7 @@ build-depends:
 
 depends:
     - sonicde/sonic-crypto-library
+    - sonicde/sonic-frameworks-ipc
     - sonicde/sonic-frameworks-logging
     - sys/libgcrypt
     - sys/libsecret-1
