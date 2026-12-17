@@ -384,7 +384,7 @@ class TestConfigParsing(unittest.TestCase):
         self._make_pkg(pdir, "os-installed/syslib", type="system")
         return self._make_solution(pdir, build=["sonicde/app", "sonicde/ui", "sonicde/other"])
 
-    def test_build_selects_dependents_and_their_prerequisites(self):
+    def test_build_selects_the_target_and_its_dependents_only(self):
         from config import main as config_main
         sol = self._make_build_graph()
         out = self.root / "build-model.json"
@@ -392,20 +392,20 @@ class TestConfigParsing(unittest.TestCase):
                                       "-out", str(out), "-build", "lib"]), 0)
         model = json.loads(out.read_text())
         self.assertEqual(set(model["packages"]),
-                         {"sonicde/base", "sonicde/lib", "sonicde/extra",
-                          "sonicde/app", "sonicde/tool", "sonicde/ui"})
+                         {"sonicde/lib", "sonicde/app", "sonicde/tool", "sonicde/ui"})
         order = model["topo_order"]
         self.assertLess(order.index("sonicde/lib"), order.index("sonicde/tool"))
         self.assertLess(order.index("sonicde/tool"), order.index("sonicde/ui"))
+        for edge in model["edges"]:
+            self.assertIn(edge["prerequisite"], model["packages"])
 
-    def test_build_leaf_selects_only_its_prerequisites(self):
+    def test_build_leaf_selects_only_itself(self):
         from config import main as config_main
         sol = self._make_build_graph()
         out = self.root / "build-model.json"
         self.assertEqual(config_main(["-root", str(self.root), "-solution", str(sol),
                                       "-out", str(out), "-build", "sonicde/other"]), 0)
-        self.assertEqual(set(json.loads(out.read_text())["packages"]),
-                         {"sonicde/base", "sonicde/other"})
+        self.assertEqual(set(json.loads(out.read_text())["packages"]), {"sonicde/other"})
 
     def test_build_rejects_unknown_and_system_packages(self):
         from config import main as config_main

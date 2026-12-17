@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# build-repo - build one repository, its prerequisites and every package that
-# depends on it, optionally followed by system installation of that set
+# build-repo - build one repository and every package that depends on it,
+# optionally followed by system installation of that set
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
@@ -26,8 +26,10 @@ usage() {
 Usage: ./build-repo REPOSITORY [--install] [--prefix PATH] [build options]
 Example: ./build-repo sonic-firewall
 
-Builds REPOSITORY, the packages it depends on, and every package that depends
-on it (directly or transitively), so dependents are rebuilt against it.
+Builds REPOSITORY and every package that depends on it (directly or
+transitively), so dependents are rebuilt against it. The packages they depend
+on are not built: they come from state/install-stage, so run ./build-all once
+before using this.
 
   --install               Install that set to the system only after it all builds.
   --prefix PATH           System prefix to build for (default /usr, /usr/local on
@@ -96,7 +98,7 @@ fi
 CONFIG_ARGS+=(-solution-define "install-prefix=$INSTALL_PREFIX")
 GENERATE_ARGS=(--jobs "$JOBS" --dot-out "$DOT" --staging-root "$SCRIPT_DIR/state/install-stage")
 
-# Generate a model holding only the repository, its dependents and their prerequisites
+# Generate a model holding only the repository and its dependents
 python3 scripts/config.py -root . \
     -solution config/sonicde/solutions/sonicde.yaml \
     -out "$MODEL" \

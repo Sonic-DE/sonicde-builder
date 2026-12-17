@@ -581,6 +581,16 @@ class Project:
 
         return cl
 
+    def keep_only(self, cl: Closure, selected: set[str]) -> None:
+        """Drop built packages outside selected; system packages stay for validation."""
+        cl.packages = {n: p for n, p in cl.packages.items() if n in selected or p.ptype == "system"}
+        cl.edges = [e for e in cl.edges if e.dependent in cl.packages and e.prerequisite in cl.packages]
+        cl.reverse = {}
+        for e in cl.edges:
+            cl.reverse.setdefault(e.prerequisite, []).append(e.dependent)
+        cl.reasons = {n: r for n, r in cl.reasons.items() if n in cl.packages}
+        self._topo(cl)
+
     def _topo(self, cl: Closure) -> None:
         # Kahn's algorithm with cycle detection via remaining set
         indeg: dict[str, int] = {n: 0 for n in cl.packages}
@@ -774,8 +784,8 @@ def main(argv: list[str]) -> int:
         except ValueError as error:
             ap.error(str(error))
         # Packages in the full solution that depend on a target, directly or
-        # transitively, must be rebuilt against it. The closure then adds the
-        # prerequisites of the targets and of those dependents.
+        # transitively, must be rebuilt against it. Their other prerequisites
+        # are left out below: they are already in the staging tree.
         full = prj.build_closure()
         for target in targets:
             if not prj._builds_here(target):
@@ -789,6 +799,8 @@ def main(argv: list[str]) -> int:
         prj.solution["build"] = targets + sorted(dependents - set(targets))
         print(f"build targets: {', '.join(targets)} (+{len(dependents - set(targets))} dependents)")
     cl = prj.build_closure()
+    if args.build:
+        prj.keep_only(cl, set(prj.solution["build"]))
 
     print(f"closure: {len(cl.packages)} packages, {len(cl.edges)} edges")
     if args.closure_only:

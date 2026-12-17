@@ -18,7 +18,7 @@ sonicde-builder-wip/
 ├── sync-success-cleanup              # reset repos to origin/master after PRs merge
 ├── sync-tags                         # mirror upstream release tags onto SonicDE commits
 ├── build-all                          # full build: config -> validate -> generate -> cmake
-├── build-repo                         # one repository + its dependents + their prerequisites
+├── build-repo                         # one repository + every package that depends on it
 ├── check-api-docs                     # offline checks of the generated API reference before publishing
 ├── check-new-repos                    # compare GitHub org listing against managed repos
 ├── setup-new-repos                    # create the matrix's missing GitHub repos, add them to the builder

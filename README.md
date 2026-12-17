@@ -256,9 +256,10 @@ Build one repository instead of the whole solution:
 
 `build-repo` takes a repository name (or qualified package name, as `./fetch`
 does) and builds that repository, every package that depends on it directly or
-transitively (so they are rebuilt against it), and the prerequisites of all of
-those. A leaf such as `sonic-firewall` builds only itself and its
-prerequisites; a low-level framework rebuilds much of the desktop. It accepts
+transitively (so they are rebuilt against it). The packages those depend on are
+not built again: they are taken from `state/install-stage`, so run `./build-all`
+once first. A leaf such as `sonic-firewall` builds only itself; a low-level
+framework rebuilds much of the desktop. It accepts
 the same options as `build-all`, and `--install` deploys exactly the selected
 packages with the same full-build barrier. The selection is written to
 `state/build-model.json` and `state/build-depgraph.dot`, leaving the full
