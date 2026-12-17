@@ -1,10 +1,14 @@
 # System release repositories. Latest SonicDE tags: 26.08.0[.patch].
 # Maintained explicitly; CMake files do not determine membership.
 sonic-accounts-integration
+sonic-connect
 sonic-ecco
 sonic-exiv2-library
+sonic-frameworks-bookmarks-edit
 sonic-frameworks-io-extras
+sonic-keyring-manager
 sonic-partition-manager
 sonic-partition-manager-core
 sonic-system-log
 sonic-terminal
+sonic-text-editor

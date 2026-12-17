@@ -1,0 +1,23 @@
+sources:
+    git:
+        url: ${kf6_git}/kcontacts.git
+        ref: ${ref}
+        depth: 1
+        fetch:
+            - refs/tags/${ref}:refs/tags/${ref}
+
+# Unmodified upstream, at the version of SonicDE's own Frameworks.
+ref: v6.31.0
+
+buildsystem: cmake
+
+cmake-extra-args:
+    - -DBUILD_TESTING=OFF
+
+build-depends:
+    - sonicde/sonic-frameworks-cmake-modules
+
+depends:
+    - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-settings
+    - sonicde/sonic-frameworks-text-codec

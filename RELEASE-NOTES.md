@@ -48,6 +48,13 @@ first release.
 - **sonic-partition-manager-core** (System): SonicDE's fork of KPMcore, the partition and file system library
   behind sonic-partition-manager. It needs sonic-frameworks-core-addons, sonic-frameworks-internationalization,
   sonic-frameworks-widgets-addons, sonic-polkit and, on Linux, libblkid (util-linux).
+- **sonic-connect** (System): SonicDE's fork of KDE Connect, which links phones and other devices to the desktop. It
+  is X11 only. Besides SonicDE's own packages it needs KPeople, Qt Multimedia, Qt Connectivity (Bluetooth), D-Bus,
+  libei, libevdev, libfakekey, libX11 and libXtst. At runtime it uses `sshfs` to browse a phone's files.
+- **sonic-text-editor** (System): SonicDE's fork of Kate and KWrite. Its SQL plugin needs Qt SQL and QtKeychain
+  (`Qt6Keychain`), and is left out without them.
+- **sonic-keyring-manager** (System): SonicDE's fork of KWalletManager, for managing saved passwords.
+- **sonic-frameworks-bookmarks-edit** (System): SonicDE's fork of KEditBookmarks, the bookmark editor.
 
 ### Packages removed
 
@@ -57,6 +64,9 @@ first release.
 
 ### Dependency changes
 
+- **KPeople and KContacts** are new dependencies, needed by sonic-connect. SonicDE uses KDE's own releases unchanged;
+  the builder builds 6.31.0 of each against SonicDE's Frameworks. Your distribution's packages work if they can be
+  installed alongside SonicDE's Frameworks.
 - **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
   and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
 - **sonic-theme-sdk** no longer uses Qt 5 Compat (`qt6-5compat`) at build time or at runtime; drop it from
@@ -169,6 +179,9 @@ first release.
 - **sonic-partition-manager-core installs the same files as kpmcore** (`libkpmcore`, the `KPMcore` CMake
   package, the `kpmcore` plugins and the `org.kde.kpmcore` helper, D-Bus and polkit files). Mark it as
   replacing and conflicting with your distribution's kpmcore.
+- **The other new System packages install the same files as the KDE packages they come from.** Mark sonic-connect as
+  replacing and conflicting with kdeconnect, sonic-text-editor with kate and kwrite, sonic-keyring-manager with
+  kwalletmanager, and sonic-frameworks-bookmarks-edit with keditbookmarks.
 - **sonic-network-manager on FreeBSD installs a network service** that takes NetworkManager's place on the
   system bus: `sonic-network-daemon` in the libexec directory, the rc.d script `sonic_network_daemon` in
   `${sysconfdir}/rc.d`, `org.freedesktop.NetworkManager.conf` in `share/dbus-1/system.d`,
@@ -576,6 +589,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-breeze | 6.7.2 | 6.7.0 to 6.7.2 |
 | sonic-breeze-sddm | 6.7.4 | 6.7.4 |
 | sonic-browser-integration | 6.7.3 | 6.7.3 |
+| sonic-connect | none | Upcoming |
 | sonic-crypto-library | 2.3.10 | 6.7.3 |
 | sonic-daemon | 6.29.0 | 6.7.4 |
 | sonic-decoration | 6.6.4 | 6.6.4 |
@@ -595,6 +609,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-frameworks-barcode | 6.29.0 | 6.7.4 |
 | sonic-frameworks-bluetooth | 6.29.0 | 6.7.4 |
 | sonic-frameworks-bookmarks | 6.29.0 | 6.7.4 |
+| sonic-frameworks-bookmarks-edit | none | Upcoming |
 | sonic-frameworks-cmake-modules | 6.27.0.1 | 6.7.0 to 6.7.2 |
 | sonic-frameworks-color-scheme | 6.28.0.1 | 6.7.3 |
 | sonic-frameworks-core-addons | 6.25.0 | 6.6.4 |
@@ -664,6 +679,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-interface-libraries | 6.6.3 | 6.6.3 |
 | sonic-keybind-daemon | 6.6.3 | 6.6.3 |
 | sonic-keyboard | 6.8.0 | 6.8.0 |
+| sonic-keyring-manager | none | Upcoming |
 | sonic-l10n-templates | none | translation templates, not built |
 | sonic-launcher-menu-edit | 6.7.3 | 6.7.3 |
 | sonic-login-manager | 6.6.3 | 6.6.3 |
@@ -705,6 +721,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-system-stats | 6.7.3 | 6.7.3 |
 | sonic-terminal | 26.04.3.1 | 6.7.4 |
 | sonic-terminal-tools | 6.7.3 | 6.7.3 |
+| sonic-text-editor | none | Upcoming |
 | sonic-theme-sdk | 6.8.0 | 6.8.0 |
 | sonic-thunderbolt | 6.7.3 | 6.7.3 |
 | sonic-tv-interface | 6.7.5 | 6.7.5 |

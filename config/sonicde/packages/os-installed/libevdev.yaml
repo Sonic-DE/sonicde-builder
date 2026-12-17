@@ -1,0 +1,8 @@
+provides: sys/libevdev
+type: system
+pkg-config: libevdev
+platform-packages:
+    debian: libevdev-dev
+    devuan: libevdev-dev
+    arch: libevdev
+    freebsd: libevdev

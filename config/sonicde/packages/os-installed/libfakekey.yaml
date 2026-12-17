@@ -1,0 +1,8 @@
+provides: sys/libfakekey
+type: system
+pkg-config: libfakekey
+platform-packages:
+    debian: libfakekey-dev
+    devuan: libfakekey-dev
+    arch: libfakekey
+    freebsd: libfakekey

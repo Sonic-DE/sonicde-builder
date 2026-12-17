@@ -1,0 +1,26 @@
+sources:
+    git:
+        url: ${kf6_git}/kpeople.git
+        ref: ${ref}
+        depth: 1
+        fetch:
+            - refs/tags/${ref}:refs/tags/${ref}
+
+# Unmodified upstream, at the version of SonicDE's own Frameworks.
+ref: v6.31.0
+
+buildsystem: cmake
+
+cmake-extra-args:
+    - -DBUILD_TESTING=OFF
+    - -DENABLE_EXAMPLES=OFF
+
+build-depends:
+    - sonicde/sonic-frameworks-cmake-modules
+
+depends:
+    - 3rdparty/kcontacts
+    - sonicde/sonic-frameworks-core-addons
+    - sonicde/sonic-frameworks-data-views
+    - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-widgets-addons
