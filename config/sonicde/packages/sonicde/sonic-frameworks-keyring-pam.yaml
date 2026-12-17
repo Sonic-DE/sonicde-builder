@@ -24,6 +24,10 @@ master_branch: master
 
 buildsystem: cmake
 
+cmake-extra-args:
+    # Otherwise the login module starts ksecretd from the private staging tree.
+    - -DKWALLETD_BIN_PATH=${install-prefix}/bin/ksecretd
+
 build-depends:
     - sonicde/sonic-frameworks-cmake-modules
 
