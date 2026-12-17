@@ -47,6 +47,7 @@ depends:
     - sonicde/sonic-interface-libraries
     - sonicde/sonic-keyboard
     - sonicde/sonic-polkit
+    - sonicde/sonic-polkit-agent
     - sonicde/sonic-screen
     - sonicde/sonic-screenlocker
     - sonicde/sonic-win

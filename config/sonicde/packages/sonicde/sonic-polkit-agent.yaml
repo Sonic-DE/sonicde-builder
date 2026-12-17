@@ -32,6 +32,8 @@ depends:
     - sonicde/sonic-frameworks-crash-handler
     - sonicde/sonic-frameworks-dbus
     - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-ipc
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-notifications
     - sonicde/sonic-frameworks-windowsystem
     - sonicde/sonic-polkit
