@@ -125,6 +125,11 @@ first release.
 - **sonic-workspace**: the Users settings page's `org.kde.kcm_users` logging category is gone (it logs through
   Sonic Logging now), so drop any `QT_LOGGING_RULES` that name it, and its `kcmusers.categories` file is no
   longer installed.
+- **sonic-win** installs a new header, `include/SonicKeyboardLayout/KeyboardLayoutIpc.h` (the keyboard layout
+  service's protocol); add it to the package's file list (or a -devel package). sonic-workspace and
+  sonic-desktop-interface need it to build; both already depend on sonic-win. Restart the session after upgrading
+  these three packages together, since sonic-win, the lock screen and the keyboard service must speak the same
+  protocol version.
 - **sonic-polkit-agent** now requires sonic-frameworks-ipc and sonic-frameworks-logging, and installs a new
   header, `include/SonicPolkitAgent/PolkitAgentIpc.h`; add it to the package's file list (or a -devel
   package). **sonic-workspace** now needs that header to build, so build sonic-polkit-agent first. Restart the
