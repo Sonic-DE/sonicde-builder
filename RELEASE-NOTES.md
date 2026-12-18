@@ -122,6 +122,9 @@ first release.
 - **sonic-frameworks-io** now requires sonic-frameworks-logging; build it first. The password server's
   `kf.kio.kpasswdserver` logging category is gone (it logs through Sonic Logging now), so drop any
   `QT_LOGGING_RULES` that name it.
+- **sonic-workspace**: the Users settings page's `org.kde.kcm_users` logging category is gone (it logs through
+  Sonic Logging now), so drop any `QT_LOGGING_RULES` that name it, and its `kcmusers.categories` file is no
+  longer installed.
 - **sonic-polkit-agent** now requires sonic-frameworks-ipc and sonic-frameworks-logging, and installs a new
   header, `include/SonicPolkitAgent/PolkitAgentIpc.h`; add it to the package's file list (or a -devel
   package). **sonic-workspace** now needs that header to build, so build sonic-polkit-agent first. Restart the
