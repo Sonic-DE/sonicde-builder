@@ -46,6 +46,22 @@ howto
 `sync-all` invokes `sync REPOSITORY` for each managed checkout and records
 failures in `state/failed-sync-repos.txt`.
 
+After `sync-all`, the sync PRs are reviewed with Claude Code commands, one
+repository at a time:
+
+1. `/sync-check-prepare` writes the checklist `.claude/plans/sync-conflicts.md`:
+   every repository with a pending `pr/sync-with-upstream`, whether it is
+   mid-rebase, and whether its regression audit is newer than the branch tip.
+   Repositories in `state/failed-sync-repos.txt` without a sync branch are
+   listed as failed syncs.
+2. For a repository that is mid-rebase, `/check-rebase-conflict REPOSITORY` for
+   each commit the rebase stops on; continue or skip the rebase as it says.
+3. `/sync-regressions REPOSITORY` audits the finished branch; fix what it lists.
+4. Nothing is built until every repository on the checklist is done, because a
+   build picks up the other repositories' half-synced trees.
+5. Build and test, push the sync branches, merge all sync PRs together, then
+   run `./sync-success-cleanup`.
+
 Sync stops at an upstream release tag, never the branch tip, so unreleased
 upstream work stays out. `config/sync-upstream-tags` gives the tag for each
 release group (`core`, `frameworks`, `system`) and for each repository outside
