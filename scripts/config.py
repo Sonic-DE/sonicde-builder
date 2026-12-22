@@ -54,6 +54,18 @@ class ConfigError(Exception):
     pass
 
 
+def _frameworks_tag(root: Path) -> str | None:
+    """The frameworks line of config/sync-upstream-tags (e.g. v6.33.0), for ${@frameworks_tag}."""
+    path = root / "config" / "sync-upstream-tags"
+    if not path.is_file():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 2 and fields[0] == "frameworks":
+            return fields[1]
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Interpolation
 # ---------------------------------------------------------------------------
@@ -263,6 +275,9 @@ class Project:
         self.scope["@workdir"] = str(self.root / "state")
         self.scope["@sourceroot"] = str(self.root / "src")
         self.scope["@installprefix"] = ""  # filled after solution load
+        tag = _frameworks_tag(self.root)
+        if tag:
+            self.scope["@frameworks_tag"] = tag
 
     # -- loading ------------------------------------------------------------
 

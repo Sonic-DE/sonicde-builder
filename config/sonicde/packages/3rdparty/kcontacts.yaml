@@ -6,8 +6,8 @@ sources:
         fetch:
             - refs/tags/${ref}:refs/tags/${ref}
 
-# Unmodified upstream, at the version of SonicDE's own Frameworks.
-ref: v6.31.0
+# Unmodified upstream, at the frameworks tag in config/sync-upstream-tags.
+ref: ${@frameworks_tag}
 
 buildsystem: cmake
 

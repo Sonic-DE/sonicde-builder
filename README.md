@@ -67,6 +67,8 @@ upstream work stays out. `config/sync-upstream-tags` gives the tag for each
 release group (`core`, `frameworks`, `system`) and for each repository outside
 the groups; a repository line overrides its group. Raise the tags there when
 upstream releases. A repository with sync enabled and no tag isn't synced.
+Manifests can use the `frameworks` tag as `${@frameworks_tag}`; the unmodified
+KDE Frameworks that SonicDE builds (KContacts, KPeople) take their ref from it.
 
 `version-bump-core`, `version-bump-frameworks` and `version-bump-system` (and their
 `version-bump-tag-*` partners) take the version from the same file when none is

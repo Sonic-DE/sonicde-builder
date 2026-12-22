@@ -65,7 +65,7 @@ first release.
 ### Dependency changes
 
 - **KPeople and KContacts** are new dependencies, needed by sonic-connect. SonicDE uses KDE's own releases unchanged;
-  the builder builds 6.31.0 of each against SonicDE's Frameworks. Your distribution's packages work if they can be
+  the builder builds 6.33.0 of each against SonicDE's Frameworks. Your distribution's packages work if they can be
   installed alongside SonicDE's Frameworks.
 - **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
   and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
