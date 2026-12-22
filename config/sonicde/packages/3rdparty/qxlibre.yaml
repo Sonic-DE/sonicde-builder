@@ -1,13 +1,18 @@
 sources:
     git:
-        url: https://github.com/X11Libre/QXLibre.git
-        ref: ${ref}
-        depth: 1
-        fetch:
-            - refs/heads/${ref}:refs/heads/${ref}
+        ref: origin/${master_branch}
+        remotes:
+            origin:
+                url: ${xlibre_git}/QXLibre.git
+                depth: ${sonic_depth}
+                fetch: ${@SOLUTION::fetch::origin}
+        config:
+            advice.detachedHead: 'false'
+            remote.origin.tagOpt: --no-tags
+        local-branch: ${master_branch}
 
 # Each QXLibre branch targets one Qt minor, and must match the operating system's Qt.
-ref: release/6.11
+master_branch: release/6.11
 
 buildsystem: cmake
 
