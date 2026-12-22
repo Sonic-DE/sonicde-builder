@@ -1,9 +1,9 @@
 # Upstream release tag that sync and sync-all stop at; nothing after it is synced.
 # A repository line overrides its group. A repository with sync enabled and no line refuses to sync.
 # Groups: core (scripts/version-repos-plasma.list), frameworks, system.
-core        v6.8.3
-frameworks  v6.32.0
-system      v26.08.3
+core        v6.8.4
+frameworks  v6.33.0
+system      v26.12.0
 
 sonic-crypto-library              v2.3.12
 sonic-frameworks-io-fuse          v5.1.1
