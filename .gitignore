@@ -25,3 +25,4 @@ depgraph.svg
 .pytest-cache
 __pycache__/
 .claude
+.vscode/
