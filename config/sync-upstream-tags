@@ -8,6 +8,8 @@ system      v26.12.0
 sonic-crypto-library              v2.3.12
 sonic-frameworks-io-fuse          v5.1.1
 sonic-frameworks-quick-ui-addons  v1.16.1
+# v6.33.0 is on a release branch: this tag plus three reverts. Remove at the next frameworks tag.
+sonic-frameworks-settings         v6.33.0-rc1
 sonic-frameworks-sso              VERSION_8.61
 sonic-polkit                      v0.201.1
 sonic-pulseaudio-library          v1.9.0
