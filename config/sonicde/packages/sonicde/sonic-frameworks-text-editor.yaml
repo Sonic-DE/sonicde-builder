@@ -34,6 +34,7 @@ depends:
     - sonicde/sonic-frameworks-gui-addons
     - sonicde/sonic-frameworks-internationalization
     - sonicde/sonic-frameworks-io
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-settings
     - sonicde/sonic-frameworks-spell-check
     - sonicde/sonic-frameworks-syntax-highlighting
