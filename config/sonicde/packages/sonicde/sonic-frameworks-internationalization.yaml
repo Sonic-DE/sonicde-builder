@@ -28,5 +28,8 @@ build-depends:
     - sonicde/sonic-frameworks-cmake-modules
     - os-installed/gettext
 
+depends:
+    - sonicde/sonic-frameworks-logging
+
 cmake-extra-args:
     - -DBUILD_TESTING=OFF

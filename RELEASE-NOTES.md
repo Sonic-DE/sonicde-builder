@@ -74,6 +74,7 @@ first release.
 - **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out
   the Aspell spell-check plugin and the OpenConnect VPN plugin.
 - **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
+- **sonic-frameworks-internationalization** now depends on sonic-frameworks-logging, for its QML module.
 - **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
 - **sonic-audio-applet-pulse** now depends on sonic-frameworks-logging. It no longer installs
   `plasmapa.categories`; its messages go to the host program's log.
