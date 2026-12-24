@@ -79,6 +79,8 @@ first release.
 - **sonic-frameworks-settings** now needs Qt 6.11 or newer.
 - **sonic-frameworks-text-editor** now depends on sonic-frameworks-logging. It no longer installs
   `ktexteditor.categories`.
+- **sonic-frameworks-windowsystem** now depends on sonic-frameworks-logging. It no longer installs
+  `kwindowsystem.categories`.
 - **sonic-audio-applet-pulse** now depends on sonic-frameworks-logging. It no longer installs
   `plasmapa.categories`; its messages go to the host program's log.
 - **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
