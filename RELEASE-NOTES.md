@@ -76,6 +76,7 @@ first release.
 - **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
 - **sonic-frameworks-internationalization** now depends on sonic-frameworks-logging, for its QML module.
 - **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
+- **sonic-frameworks-settings** now needs Qt 6.11 or newer.
 - **sonic-audio-applet-pulse** now depends on sonic-frameworks-logging. It no longer installs
   `plasmapa.categories`; its messages go to the host program's log.
 - **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
