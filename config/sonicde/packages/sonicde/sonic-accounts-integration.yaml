@@ -30,3 +30,4 @@ build-depends:
 depends:
     - sonicde/sonic-qt-accounts-library
     - sonicde/sonic-frameworks-sso
+    - sonicde/sonic-frameworks-logging

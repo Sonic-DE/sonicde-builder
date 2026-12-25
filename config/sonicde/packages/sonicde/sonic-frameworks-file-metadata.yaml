@@ -35,5 +35,6 @@ depends:
     - sonicde/sonic-frameworks-archive
     - sonicde/sonic-frameworks-core-addons
     - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-settings
     - sonicde/sonic-frameworks-text-codec

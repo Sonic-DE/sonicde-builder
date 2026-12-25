@@ -33,6 +33,7 @@ depends:
     - sonicde/sonic-frameworks-gui-addons
     - sonicde/sonic-frameworks-internationalization
     - sonicde/sonic-frameworks-io
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-quick-ui
     - sonicde/sonic-frameworks-settings-ui
     - sonicde/sonic-frameworks-widgets-addons

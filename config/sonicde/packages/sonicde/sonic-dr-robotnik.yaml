@@ -43,6 +43,7 @@ depends:
     - sonicde/sonic-frameworks-internationalization
     - sonicde/sonic-frameworks-io
     - sonicde/sonic-frameworks-keyring
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-notifications
     - sonicde/sonic-frameworks-progress-ui
     - sonicde/sonic-frameworks-settings

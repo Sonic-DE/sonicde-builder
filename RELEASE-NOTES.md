@@ -73,7 +73,8 @@ first release.
   the package's dependencies.
 - **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out
   the Aspell spell-check plugin and the OpenConnect VPN plugin.
-- **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging.
+- **sonic-frameworks-io-extras** now depends on sonic-frameworks-logging. It no longer installs
+  `kio-extras.categories`.
 - **sonic-frameworks-internationalization** now depends on sonic-frameworks-logging, for its QML module.
 - **sonic-frameworks-runner** now depends on sonic-frameworks-ipc and sonic-frameworks-logging.
 - **sonic-frameworks-settings** now needs Qt 6.11 or newer.
@@ -83,6 +84,34 @@ first release.
   `kwindowsystem.categories`.
 - **sonic-audio-applet-pulse** now depends on sonic-frameworks-logging. It no longer installs
   `plasmapa.categories`; its messages go to the host program's log.
+- **sonic-accounts-integration** now depends on sonic-frameworks-logging. It no longer installs
+  `kaccounts.categories`.
+- **sonic-dr-robotnik** now depends on sonic-frameworks-logging. It no longer installs
+  `drkonqi.categories`.
+- **sonic-ecco** now depends on sonic-frameworks-logging. It no longer installs `dolphin.categories`.
+- **sonic-frameworks-app-info** now depends on sonic-frameworks-logging. It no longer installs
+  `kservice.categories`.
+- **sonic-frameworks-file-metadata** now depends on sonic-frameworks-logging. It no longer installs
+  `kfilemetadata.categories`.
+- **sonic-frameworks-holidays** now depends on sonic-frameworks-logging. It no longer installs
+  `kholidays.categories`.
+- **sonic-frameworks-settings-utils** now depends on sonic-frameworks-logging. It no longer installs
+  `kcmutils.categories`.
+- **sonic-frameworks-xml-gui** now depends on sonic-frameworks-logging. It no longer installs
+  `kxmlgui.categories`.
+- **sonic-gtk-theme-bridge** now depends on sonic-frameworks-logging. It no longer installs
+  `kde-gtk-config.categories`.
+- **sonic-interface-libraries** now depends on sonic-frameworks-logging. It no longer installs
+  `plasma-framework.categories`.
+- **sonic-keybind-daemon** no longer installs `kglobalacceld.categories`.
+- **sonic-screen-library** now depends on sonic-frameworks-logging. It no longer installs
+  `libkscreen.categories`.
+- **sonic-terminal** no longer installs `konsole.categories`.
+- **sonic-win** no longer installs `org_kde_kwin_x11.categories`.
+- **sonic-workspace** no longer installs `plasma-workspace.categories`, `klipper.categories`,
+  `libnotificationmanager.categories`, `components/batterycontrol.categories` or
+  `kcm_regionandlang.categories`.
+- **sonic-workspace-addons** no longer installs `kdeplasma-addons.categories`.
 - **Recommended at runtime:** `fd` (name search), `ripgrep` or `ripgrep-all` (content search) and `plocate`
   (searching everywhere). File search works without them, more slowly; SonicDE no longer runs a file indexer.
 - **Recommended: PipeWire 1.6.10 or newer.** Older PipeWire crashes when the desktop session ends, because
@@ -125,9 +154,9 @@ first release.
   program, `docbook2markdown6`, which turns QDoc's DocBook output for SonicDE's libraries into Markdown pages
   for the API reference on sonicde.org; add it to your package's file list. It needs no new dependencies. Its `kf.doctools.core` logging category is
   gone (its programs log through Sonic Logging now), so drop any `QT_LOGGING_RULES` that name it.
-- **sonic-frameworks-io** now requires sonic-frameworks-logging; build it first. The password server's
-  `kf.kio.kpasswdserver` logging category is gone (it logs through Sonic Logging now), so drop any
-  `QT_LOGGING_RULES` that name it.
+- **sonic-frameworks-io** now requires sonic-frameworks-logging; build it first. It no longer installs
+  `kio.categories`: its `kf.kio.*` logging categories are gone (it logs through Sonic Logging now), so
+  drop any `QT_LOGGING_RULES` that name them.
 - **sonic-workspace**: the Users settings page's `org.kde.kcm_users` logging category is gone (it logs through
   Sonic Logging now), so drop any `QT_LOGGING_RULES` that name it, and its `kcmusers.categories` file is no
   longer installed.
@@ -243,6 +272,13 @@ first release.
   directory: it plays animated PNG pictures. Add it to your package's file list.
 - **sonic-frameworks-data-views installs a new file, `qt6kf6itemviews_metatypes.json`**, in Qt's
   `metatypes` directory (`lib64/qt6/metatypes`): add it to your package's file list.
+- **sonic-screen-library drops `KScreen::Log`**: the `KScreen/Log` and `kscreen/log.h` headers and their
+  exported functions are gone, and with them `~/.local/share/kscreen/kscreen.log` and `KSCREEN_LOGGING`.
+  Remove the headers from your package's file list, and upgrade sonic-screen together with it.
+- **More root helpers now write their own logs** where no service manager captures their output:
+  sonic-workspace's `/var/log/sonic/fontinst.log` and `/var/log/sonic/plasma-localegen-helper.log`, and
+  sonic-workspace-addons' `/var/log/sonic/kameleonhelper.log` and `/var/log/sonic/kameleon-qmk-helper.log`.
+  Cover them in your logrotate rules.
 
 ## 6.8.2 (November 2026)
 

@@ -34,6 +34,7 @@ build-depends:
 depends:
     - sonicde/sonic-frameworks-data-views
     - sonicde/sonic-frameworks-keybind
+    - sonicde/sonic-frameworks-logging
     - sonicde/sonic-frameworks-settings-ui
     - sonicde/sonic-frameworks-spell-check
     - sonicde/sonic-frameworks-text-widgets

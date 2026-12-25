@@ -26,3 +26,8 @@ buildsystem: cmake
 
 depends:
   - sonicde/sonic-frameworks-cmake-modules
+  - sonicde/sonic-frameworks-core-addons
+  - sonicde/sonic-frameworks-doctools
+  - sonicde/sonic-frameworks-internationalization
+  - sonicde/sonic-frameworks-logging
+  - sonicde/sonic-frameworks-settings
