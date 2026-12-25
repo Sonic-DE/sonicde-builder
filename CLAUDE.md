@@ -34,6 +34,7 @@ Rules:
 - The "No install step" line in the build output is only ExternalProject's empty separate step.
 - A package must be in the solution `build:` list (`config/sonicde/solutions/sonicde.yaml`) for `build-repo` to
   select it.
-- `./install` deploys a completed build to the system with `sudo`; it and `--install` are for the user to run, not
-  agents. Never reach for `DESTDIR=… cmake --install` or CMake build-tree exports to make one package visible to
-  another.
+- `./install` deploys a completed build to the system with `sudo`; on the development computer it and `--install`
+  are for the user to run, not agents. On the test VMs agents may install without asking; restarting or logging out
+  a VM still needs the user's OK. Never reach for `DESTDIR=… cmake --install` or CMake build-tree exports to make
+  one package visible to another.

@@ -411,9 +411,11 @@ specific scenario. The test baseline (captured `pytest -v` output) can
 be regenerated into `state/logs/test-baseline.log`; it is a local-only
 artifact, gitignored along with the rest of `state/`.
 
-Give commit messages and file lists only after the user has tested the
-work on the test VM and said it works. Until then, report the build and
-what to check, and nothing about commits.
+Test first; stage and give commit messages and file lists only after the
+test has passed. The agent tests on the test VM or on the development
+computer, and sometimes the user tests. When the user is testing, wait
+for the result. Until the test has passed, report the build and what to
+check, and nothing about commits.
 
 ## Graphify
 
