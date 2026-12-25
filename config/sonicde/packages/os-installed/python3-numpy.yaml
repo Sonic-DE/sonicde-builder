@@ -1,0 +1,9 @@
+provides: sys/python3-numpy
+type: system
+python-modules: numpy
+
+platform-packages:
+    debian: python3-numpy
+    devuan: python3-numpy
+    arch: python-numpy
+    freebsd: py312-numpy

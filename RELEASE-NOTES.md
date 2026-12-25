@@ -69,6 +69,8 @@ first release.
   installed alongside SonicDE's Frameworks.
 - **sonic-pyside** accepts any clang that CMake can find, not only LLVM 21. Gentoo's LLVM 21 is still tried first,
   and `-solution-define llvm-cmake-dir=<dir>` points the build at another LLVM.
+- **sonic-pyside** now supports NumPy arrays and needs NumPy at build time and at runtime. A build that finds NumPy
+  crashes without it at runtime. To build without NumPy support, pass an empty `-DNUMPY_INCLUDE_DIR=`.
 - **sonic-theme-sdk** no longer uses Qt 5 Compat (`qt6-5compat`) at build time or at runtime; drop it from
   the package's dependencies.
 - **aspell** and **openconnect** are optional. Without them the build continues with a warning and leaves out

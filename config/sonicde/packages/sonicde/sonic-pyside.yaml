@@ -31,3 +31,4 @@ cmake-extra-args:
 
 build-depends:
     - sys/libclang
+    - os-installed/python3-numpy
