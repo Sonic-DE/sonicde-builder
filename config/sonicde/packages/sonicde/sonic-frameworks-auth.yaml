@@ -28,4 +28,5 @@ build-depends:
     - sonicde/sonic-frameworks-cmake-modules
 
 depends:
+    - sonicde/sonic-frameworks-core-addons
     - sonicde/sonic-polkit

@@ -23,3 +23,6 @@ sources:
 master_branch: master
 
 buildsystem: cmake
+
+depends:
+    - sonicde/sonic-frameworks-core-addons
