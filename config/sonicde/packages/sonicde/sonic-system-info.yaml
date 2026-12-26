@@ -30,6 +30,7 @@ build-depends:
     - os-installed/vulkan
 
 depends:
+    - sonicde/sonic-frameworks-core-addons
     - sys/libpam
 
 cmake-extra-args:
