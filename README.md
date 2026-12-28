@@ -135,8 +135,12 @@ For each listed repository, the regular `version-bump-core`,
 
 1. Fetch `origin` and check out local `master` at `origin/master`.
 2. Update existing release-version fields in `CMakeLists.txt`, if present.
-3. Commit the CMake change only if the file actually changed.
-4. Push only the updated `master` to `origin/master` unless `--no-push` is specified.
+3. For Core and System, add the release with today's date to the `<releases>` list
+   of the repository's AppStream files (`*.appdata.xml`, `*.metainfo.xml`), if the
+   version changed and isn't listed yet. Sync skips upstream's "Update Appstream
+   for new release" commits, because these lines are for SonicDE's own releases.
+4. Commit the changes only if the version in `CMakeLists.txt` actually changed.
+5. Push only the updated `master` to `origin/master` unless `--no-push` is specified.
 
 These commands never create or push tags. Existing tags do not prevent CMake
 updates. Repositories without matching version fields, or already at the

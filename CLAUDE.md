@@ -145,7 +145,8 @@ organised by release, newest first.
 
 Release version edits and tagging are separate: `version-bump-core`,
 `version-bump-frameworks`, and `version-bump-system` only update/commit CMake
-versions and push `master`. `version-bump-tag-core`,
+versions (for Core and System also the release line in the AppStream files) and
+push `master`. `version-bump-tag-core`,
 `version-bump-tag-frameworks`, and `version-bump-tag-system` only tag the accepted
 `origin/master` commit and push that specific tag. `version-bump-project-dep`
 remains dependency-only and never tags.
@@ -220,8 +221,9 @@ commit. It does not create PRs. Results land in
 ## Sync trackers
 
 - The tracker (`origin/tracking/<branch>`) is the only record of sync progress. It sits at the last upstream
-  commit that was synced, or at the last commit after it that sync would skip anyway (scripty, `GIT_SILENT`,
-  version bumps). Under the sync-tag system that is usually the commit with the matching release tag.
+  commit that was synced, or at the last commit after it that sync would skip anyway (scripty, version bumps,
+  "GIT_SILENT Update Appstream for new release"). Under the sync-tag system that is usually the commit with the
+  matching release tag.
 - A tracker at the release tag is correct when nothing real lies between it and the last synced commit. Moving
   a tracker to the tag does not make months of already-synced history get synced again; when that happens, look
   for what moved the tracker backwards or off its upstream line.

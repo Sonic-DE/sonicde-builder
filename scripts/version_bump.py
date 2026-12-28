@@ -2,7 +2,9 @@
 """Version bump scripts for SonicDE repos.
 
 Reads the explicit Core, Frameworks, and System repository lists, updates
-existing release version fields in CMakeLists.txt and commits any change.
+existing release version fields in CMakeLists.txt and commits any change. For
+Core and System, the same commit adds the release to the <releases> list of the
+repository's AppStream files; sync skips upstream's commits that do this.
 Tag creation is a separate --tag-only operation. Unlike KDE's release scripts,
 no second "bump to next dev version" commit is created -- we make patch
 releases against these tagged versions (e.g. 6.7.4.1).
@@ -21,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime
 import re
 import subprocess
 import sys
@@ -99,6 +102,41 @@ def _replace_system_version(content: str, version: str) -> str:
         content = _replace_quoted_set(content, var, part)
     return content
 
+
+APPSTREAM_FILES = ("*.appdata.xml*", "*.metainfo.xml*")
+
+
+def _add_appstream_release(content: str, version: str, date: str) -> str:
+    """Put a ``<release>`` line for *version* first in the ``<releases>`` list, unless it has one."""
+    start = re.search(r"^([ \t]*)<releases(?:\s[^>/]*)?>[ \t]*(\r?\n)", content, re.MULTILINE)
+    if not start or re.search(rf'<release\b[^>]*\bversion="{re.escape(version)}"', content):
+        return content
+    first = re.match(r"[ \t]*(?=<release\b)", content[start.end():])
+    indent = first[0] if first else start[1] + "  "
+    line = f'{indent}<release version="{version}" date="{date}"/>{start[2]}'
+    return content[:start.end()] + line + content[start.end():]
+
+
+def _appstream_updates(repo: Path, version: str) -> dict[str, str]:
+    """The tracked AppStream files that need a line for this release, with their new content."""
+    result = _git(repo, "ls-files", "-z", "--", *APPSTREAM_FILES)
+    if result.returncode:
+        raise ValueError(f"cannot list the AppStream files: {result.stderr.strip()}")
+    today = datetime.date.today().isoformat()
+    updates = {}
+    for name in filter(None, result.stdout.split("\0")):
+        path = repo / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        content = path.read_bytes().decode("utf-8")
+        updated = _add_appstream_release(content, version, today)
+        if updated != content:
+            updates[name] = updated
+    return updates
+
+
+# The Frameworks' few AppStream files have versions of their own.
+APPSTREAM_CATEGORIES = ("core", "plasma", "system")
 
 CATEGORIES: dict[str, dict] = {
     "core": {
@@ -429,10 +467,20 @@ def bump_category(
         if category == "frameworks" and repo_name == "sonic-frameworks-cmake-modules":
             new_content = _replace_quoted_set(new_content, "VERSION", version)
         cmake_changed = new_content != content
+        appstream = {}
+        if cmake_changed and category in APPSTREAM_CATEGORIES:
+            try:
+                appstream = _appstream_updates(repo_dir, version)
+            except (OSError, ValueError) as error:
+                print(f"[{repo_name}] {error}", file=sys.stderr)
+                failures += 1
+                continue
 
         if dry_run:
             if cmake_changed:
                 print(f"[{repo_name}] would bump {current or 'CMake version'} -> {version} and commit (no tag)")
+                for name in appstream:
+                    print(f"[{repo_name}] would add release {version} to {name}")
             else:
                 print(f"[{repo_name}] no CMake version change; no commit or tag")
             continue
@@ -440,7 +488,9 @@ def bump_category(
         # Version updates never inspect, create, or push release tags.
         if cmake_changed:
             cmake.write_text(new_content, encoding="utf-8")
-            add_result = _git(repo_dir, "add", "CMakeLists.txt")
+            for name, updated in appstream.items():
+                (repo_dir / name).write_bytes(updated.encode("utf-8"))
+            add_result = _git(repo_dir, "add", "--", "CMakeLists.txt", *appstream)
             if add_result.returncode != 0:
                 print(f"[{repo_name}] staging failed: {add_result.stderr.strip()}", file=sys.stderr)
                 failures += 1

@@ -6,6 +6,7 @@ Creates local git repos and explicit release lists, then verifies CMake
 updates and commits (which never tag), and the separate --tag-only release
 tagging of the accepted origin/master (including repositories without CMake).
 """
+import datetime
 import os
 import subprocess
 import sys
@@ -357,6 +358,82 @@ class TestSystemBump(VersionBumpTestBase):
         content = (repo / "CMakeLists.txt").read_text()
         self.assertIn('set(RELEASE_SERVICE_VERSION_MINOR "05")', content)
         self.assertIn('set(RELEASE_SERVICE_VERSION_MICRO "0")', content)
+
+
+APPSTREAM = '''<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop-application">
+  <releases>
+    <release version="1.2.3" date="2020-01-02"/>
+  </releases>
+</component>
+'''
+
+
+class TestAppstreamReleases(VersionBumpTestBase):
+    """The bump writes the release lines itself, because sync skips upstream's."""
+
+    def _with_files(self, name: str, cmake: str, files: dict[str, str]) -> Path:
+        repo = self._make_repo(name, cmake)
+        for path, content in files.items():
+            (repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (repo / path).write_bytes(content.encode())
+        git(repo, "add", ".")
+        git(repo, "commit", "-m", "Add AppStream files")
+        git(repo, "push", "origin", "HEAD")
+        return repo
+
+    def _line(self, version: str) -> str:
+        return f'<release version="{version}" date="{datetime.date.today().isoformat()}"/>'
+
+    def test_core_and_system_add_the_release_first_in_every_file(self):
+        files = {"org.example.a.appdata.xml": APPSTREAM, "app/org.example.b.metainfo.xml": APPSTREAM}
+        for category, cmake, version in (("core", PLASMA_CMAKE, "6.7.5"), ("system", SYSTEM_CMAKE, "26.08.1")):
+            with self.subTest(category):
+                repo = self._with_files(f"sonic-{category}", cmake, files)
+                r = self._run_bump(category, version)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                expected = APPSTREAM.replace("    <release ", f"    {self._line(version)}\n    <release ", 1)
+                for path in files:
+                    self.assertEqual((repo / path).read_text(), expected)
+                changed = git(repo, "show", "--name-only", "--format=%s", "HEAD").stdout.split("\n", 1)
+                self.assertEqual(changed[0], f"Release {version}")
+                self.assertEqual(set(changed[1].split()), {"CMakeLists.txt", *files})
+                self.assertEqual(git(repo, "status", "--porcelain").stdout, "")
+
+    def test_a_release_that_is_there_is_not_added_again(self):
+        there = APPSTREAM.replace("1.2.3", "26.08.1")
+        repo = self._with_files("sonic-system", SYSTEM_CMAKE, {"org.example.appdata.xml": there})
+        self.assertEqual(self._run_bump("system", "26.08.1").returncode, 0)
+        self.assertEqual((repo / "org.example.appdata.xml").read_text(), there)
+
+    def test_line_ends_and_an_empty_list_are_handled(self):
+        windows = APPSTREAM.replace("\n", "\r\n")
+        empty = APPSTREAM.replace('    <release version="1.2.3" date="2020-01-02"/>\n', "")
+        repo = self._with_files("sonic-system", SYSTEM_CMAKE, {"w.appdata.xml": windows, "e.appdata.xml": empty})
+        self.assertEqual(self._run_bump("system", "26.08.1").returncode, 0)
+        line = self._line("26.08.1")
+        self.assertEqual((repo / "w.appdata.xml").read_bytes().decode(),
+                         windows.replace("    <release ", f"    {line}\r\n    <release ", 1))
+        self.assertEqual((repo / "e.appdata.xml").read_text(),
+                         empty.replace("  <releases>\n", f"  <releases>\n    {line}\n"))
+
+    def test_files_without_a_list_frameworks_and_a_second_run_change_nothing(self):
+        plain = "<component/>\n"
+        system = self._with_files("sonic-system", SYSTEM_CMAKE, {"a.metainfo.xml": plain})
+        framework = self._with_files("sonic-fwk", FRAMEWORKS_CMAKE, {"a.metainfo.xml": APPSTREAM})
+        self.assertEqual(self._run_bump("system", "26.08.1").returncode, 0)
+        self.assertEqual(self._run_bump("frameworks", "6.30.0").returncode, 0)
+        self.assertEqual((system / "a.metainfo.xml").read_text(), plain)
+        self.assertEqual((framework / "a.metainfo.xml").read_text(), APPSTREAM)
+        head = git(system, "rev-parse", "HEAD").stdout
+        self.assertEqual(self._run_bump("system", "26.08.1").returncode, 0)
+        self.assertEqual(git(system, "rev-parse", "HEAD").stdout, head)
+
+    def test_dry_run_names_the_files_and_changes_nothing(self):
+        repo = self._with_files("sonic-system", SYSTEM_CMAKE, {"a.appdata.xml": APPSTREAM})
+        r = self._run_bump("system", "26.08.1", ["--dry-run"])
+        self.assertIn("would add release 26.08.1 to a.appdata.xml", r.stdout)
+        self.assertEqual((repo / "a.appdata.xml").read_text(), APPSTREAM)
 
 
 class TestNoSecondBump(VersionBumpTestBase):

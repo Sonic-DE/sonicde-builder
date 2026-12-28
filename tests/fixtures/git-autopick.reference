@@ -46,7 +46,8 @@ filter_rebase_todo() {
                     "Update version to "*|\
                     "Update dependency version to "*|\
                     "GIT_SILENT Upgrade release service version to "*|\
-                    "Upgrade release service version to "*)
+                    "Upgrade release service version to "*|\
+                    "GIT_SILENT Update Appstream for new release"*)
                         printf 'drop %s\n' "$rest" >> "$filtered"
                         continue
                         ;;

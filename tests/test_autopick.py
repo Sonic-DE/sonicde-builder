@@ -553,14 +553,16 @@ esac
         git(up_work, "config", "user.email", "test@test.com")
         git(up_work, "config", "user.name", "Test")
 
-        for message in (
+        for n, message in enumerate((
             "Update version for new release",
             "Update version to 6.7.5",
             "Update dependency version to 6.7.5",
             "GIT_SILENT Upgrade release service version to 26.08.0",
             "Upgrade release service version to 6.7.5",
-        ):
-            self._commit_with_message(up_work, message)
+            "GIT_SILENT Update Appstream for new release",
+        )):
+            # A file each: a conflict in a shared one would be resolved by deleting it.
+            self._commit_with_message(up_work, message, f"bump-{n}.txt")
         upstream_tip = git(up_work, "rev-parse", "HEAD").stdout.strip()
         git(up_work, "push", "origin", "master")
         git(work, "fetch", "upstream")
