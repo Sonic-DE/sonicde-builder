@@ -170,10 +170,11 @@ After the version commits have been accepted on `origin/master`, tag separately:
     ./version-bump-tag-system 26.08.1
 
 The `version-bump-tag-*` commands fetch and prepare `origin/master` using the
-same branch protections as the regular commands. They never edit CMake files
-or create commits. They verify that any existing release-version fields at the
-accepted tip match the requested version, then tag that exact commit and push
-only that tag. Listed repositories without release-version fields can still be
+same branch protections as the regular commands. They never edit CMake files;
+they commit and push any pending `RELEASE-NOTES.md` changes to `master` first
+(refusing repositories without a section for the requested version), verify
+that any existing release-version fields at the accepted tip match the
+requested version, then tag that exact commit and push only that tag. Listed repositories without release-version fields can still be
 tagged. An existing local tag is reused only if it already points to that same
 commit; conflicting local or remote tags are errors and are never force-moved.
 `--no-push`, `--dry-run`, and `--list` are also supported. Tag previews inspect
