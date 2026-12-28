@@ -51,8 +51,8 @@ first release.
 - **sonic-connect** (System): SonicDE's fork of KDE Connect, which links phones and other devices to the desktop. It
   is X11 only. Besides SonicDE's own packages it needs KPeople, Qt Multimedia, Qt Connectivity (Bluetooth), D-Bus,
   libei, libevdev, libfakekey, libX11 and libXtst. At runtime it uses `sshfs` to browse a phone's files.
-- **sonic-text-editor** (System): SonicDE's fork of Kate and KWrite. Its SQL plugin needs Qt SQL and QtKeychain
-  (`Qt6Keychain`), and is left out without them.
+- **sonic-text-editor** (System): SonicDE's fork of Kate and KWrite. It needs sonic-frameworks-logging. Its SQL plugin
+  needs Qt SQL and QtKeychain (`Qt6Keychain`), and is left out without them.
 - **sonic-keyring-manager** (System): SonicDE's fork of KWalletManager, for managing saved passwords.
 - **sonic-frameworks-bookmarks-edit** (System): SonicDE's fork of KEditBookmarks, the bookmark editor.
 
