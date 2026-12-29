@@ -30,7 +30,14 @@ build-depends:
     - os-installed/vulkan
 
 depends:
+    - sonicde/sonic-frameworks-app-info
+    - sonicde/sonic-frameworks-auth
     - sonicde/sonic-frameworks-core-addons
+    - sonicde/sonic-frameworks-device-integration
+    - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-io
+    - sonicde/sonic-frameworks-settings
+    - sonicde/sonic-frameworks-settings-utils
     - sys/libpam
 
 cmake-extra-args:

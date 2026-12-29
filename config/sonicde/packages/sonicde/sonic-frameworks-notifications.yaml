@@ -32,4 +32,5 @@ build-depends:
     - os-installed/python3-wheel
 
 depends:
+    - sonicde/sonic-frameworks-settings
     - sys/libcanberra

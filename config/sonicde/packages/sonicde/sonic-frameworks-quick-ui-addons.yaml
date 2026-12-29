@@ -24,5 +24,16 @@ master_branch: master
 
 buildsystem: cmake
 
+build-depends:
+    - sonicde/sonic-frameworks-cmake-modules
+
 depends:
+    - sonicde/sonic-frameworks-color-scheme
     - sonicde/sonic-frameworks-core-addons
+    - sonicde/sonic-frameworks-crash-handler
+    - sonicde/sonic-frameworks-gui-addons
+    - sonicde/sonic-frameworks-icon-themes
+    - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-keybind
+    - sonicde/sonic-frameworks-quick-ui
+    - sonicde/sonic-frameworks-settings

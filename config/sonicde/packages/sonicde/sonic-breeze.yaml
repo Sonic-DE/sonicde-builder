@@ -32,4 +32,5 @@ depends:
     - sonicde/sonic-frameworks-internationalization
     - sonicde/sonic-frameworks-settings
     - sonicde/sonic-frameworks-settings-ui
+    - sonicde/sonic-frameworks-settings-utils
     - sonicde/sonic-frameworks-windowsystem

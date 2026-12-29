@@ -38,3 +38,4 @@ depends:
     - sonicde/sonic-keyboard
     - sonicde/sonic-silver
     - sonicde/sonic-win
+    - sonicde/sonic-workspace

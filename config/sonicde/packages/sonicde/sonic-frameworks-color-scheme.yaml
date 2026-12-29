@@ -30,3 +30,4 @@ build-depends:
 depends:
     - sonicde/sonic-frameworks-gui-addons
     - sonicde/sonic-frameworks-internationalization
+    - sonicde/sonic-frameworks-settings

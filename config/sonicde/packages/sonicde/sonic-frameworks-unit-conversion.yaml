@@ -30,3 +30,6 @@ build-depends:
     - os-installed/python3-build
     - os-installed/python3-setuptools
     - os-installed/python3-wheel
+
+depends:
+    - sonicde/sonic-frameworks-internationalization
