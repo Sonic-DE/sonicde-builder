@@ -23,7 +23,7 @@ single packages between releases.
 
 | SonicDE release | Frameworks | System | Released |
 | --- | --- | --- | --- |
-| [Upcoming](#upcoming-release) | | | not yet released |
+| [6.8.4](#684-december-2026) | 6.33.0 | 26.12.0 | December 2026 |
 | [6.8.2](#682-november-2026) | 6.31.0 (new packages only) | 26.08.3 | November 2026 |
 | [6.8.0](#680-october-2026) | 6.31.0 | 26.08.2 | October 2026 |
 | [6.7.5](#675-september-2026) | 6.30.0 | 26.08.0 | September 2026 |
@@ -41,7 +41,9 @@ A package counts as added in the release where it first shipped as a SonicDE
 package. The [package index](#package-index) at the end lists every package with its
 first release.
 
-## Upcoming release
+## 6.8.4 (December 2026)
+
+Frameworks 6.33.0, System 26.12.0.
 
 ### Packages added
 
@@ -149,8 +151,11 @@ first release.
 - **More SonicDE packages the builder now declares**, which these packages already used: sonic-polkit for
   sonic-frameworks-auth, sonic-frameworks-feeds for sonic-frameworks-addons-downloader,
   sonic-frameworks-spell-check and sonic-frameworks-text-widgets for sonic-frameworks-xml-gui, sonic-daemon and
-  sonic-frameworks-keyring for sonic-frameworks-io, and sonic-frameworks-networkmanager,
-  sonic-frameworks-quick-charts and sonic-frameworks-quick-ui-addons for sonic-workspace. Make your packages
+  sonic-frameworks-keyring for sonic-frameworks-io, sonic-frameworks-networkmanager,
+  sonic-frameworks-quick-charts and sonic-frameworks-quick-ui-addons for sonic-workspace, and
+  sonic-frameworks-core-addons for sonic-accounts-integration, sonic-activities, sonic-activities-stats,
+  sonic-frameworks-auth, sonic-frameworks-crash-handler, sonic-frameworks-keyring,
+  sonic-frameworks-quick-ui-addons, sonic-frameworks-runner and sonic-system-info. Make your packages
   depend on SonicDE's versions of these.
 - **sonic-frameworks-doctools** now requires sonic-frameworks-logging; build it first. It installs a new
   program, `docbook2markdown6`, which turns QDoc's DocBook output for SonicDE's libraries into Markdown pages
@@ -176,7 +181,7 @@ first release.
 - **sonic-frameworks-image-formats** now requires sonic-frameworks-logging; build it first.
 - **sonic-frameworks-data-views** now requires sonic-frameworks-logging; build it first.
 - **sonic-win** now uses `KToolsArea::followDecoration()`, new in sonic-frameworks-color-scheme after 6.31.0.1:
-  build it against the next sonic-frameworks-color-scheme release.
+  build it against sonic-frameworks-color-scheme 6.33.0.
 - **sonic-mobile-interface** no longer needs sonic-pipewire (KPipeWire). It now needs sonic-frameworks-logging,
   Qt 6.11 Multimedia with the FFmpeg backend (with a VP9 or H.264 encoder) and xcb-randr. It installs a new
   program, `sonic-mobile-screenrecorder`, in the libexec directory; add it to your package's file list.
@@ -250,7 +255,6 @@ first release.
   ("rtld: more caution when parsing in digest_notes()"). Without it, the linker in 15.0 and 15.1 can crash
   while loading the camera indicator applet, and the desktop shell freezes; the tray then can't be added.
   It's in stable/15 (and so 15.2). On 15.1, ship or require a base system (`/libexec/ld-elf.so.1`) with it.
-
 - **License change: sonic-frameworks-color-scheme, sonic-frameworks-quick-ui and
   sonic-frameworks-quick-desktop-style now contain GPL-2.0-or-later code** (the new tools-area files), so their
   binaries as a whole are GPL-2.0-or-later. Update the license field of those packages.
@@ -646,7 +650,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-breeze | 6.7.2 | 6.7.0 to 6.7.2 |
 | sonic-breeze-sddm | 6.7.4 | 6.7.4 |
 | sonic-browser-integration | 6.7.3 | 6.7.3 |
-| sonic-connect | none | Upcoming |
+| sonic-connect | 26.12.0 | 6.8.4 |
 | sonic-crypto-library | 2.3.10 | 6.7.3 |
 | sonic-daemon | 6.29.0 | 6.7.4 |
 | sonic-decoration | 6.6.4 | 6.6.4 |
@@ -666,7 +670,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-frameworks-barcode | 6.29.0 | 6.7.4 |
 | sonic-frameworks-bluetooth | 6.29.0 | 6.7.4 |
 | sonic-frameworks-bookmarks | 6.29.0 | 6.7.4 |
-| sonic-frameworks-bookmarks-edit | none | Upcoming |
+| sonic-frameworks-bookmarks-edit | 26.12.0 | 6.8.4 |
 | sonic-frameworks-cmake-modules | 6.27.0.1 | 6.7.0 to 6.7.2 |
 | sonic-frameworks-color-scheme | 6.28.0.1 | 6.7.3 |
 | sonic-frameworks-core-addons | 6.25.0 | 6.6.4 |
@@ -678,7 +682,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-frameworks-doctools | 6.25.0 | 6.6.4 |
 | sonic-frameworks-feeds | 6.29.0 | 6.7.4 |
 | sonic-frameworks-file-metadata | 6.29.0 | 6.7.4 |
-| sonic-frameworks-file-search | 6.28.0 | 6.7.3 (removed in the upcoming release; last tagged 6.31.0.1) |
+| sonic-frameworks-file-search | 6.28.0 | 6.7.3 (removed in 6.8.4; last tagged 6.31.0.1) |
 | sonic-frameworks-gui-addons | 6.25.0 | 6.6.4 |
 | sonic-frameworks-holidays | 6.29.0 | 6.7.4 |
 | sonic-frameworks-icon-themes | 6.28.0.1 | 6.7.3 |
@@ -736,7 +740,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-interface-libraries | 6.6.3 | 6.6.3 |
 | sonic-keybind-daemon | 6.6.3 | 6.6.3 |
 | sonic-keyboard | 6.8.0 | 6.8.0 |
-| sonic-keyring-manager | none | Upcoming |
+| sonic-keyring-manager | 26.12.0 | 6.8.4 |
 | sonic-l10n-templates | none | translation templates, not built |
 | sonic-launcher-menu-edit | 6.7.3 | 6.7.3 |
 | sonic-login-manager | 6.6.3 | 6.6.3 |
@@ -747,7 +751,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-oxygen-icons | 6.29.0 | 6.7.4 |
 | sonic-oxygen-sounds | 6.7.3 | 6.7.3 |
 | sonic-partition-manager | 26.08.0 | 6.7.5 |
-| sonic-partition-manager-core | none | Upcoming |
+| sonic-partition-manager-core | 26.12.0 | 6.8.4 |
 | sonic-pipewire | 6.7.3 | 6.7.3 |
 | sonic-plasma5-support-library | 6.7.3 | 6.7.3 (removed in 6.7.5; last tagged 6.8.0) |
 | sonic-polkit | 0.201.1 | 6.7.3 |
@@ -778,7 +782,7 @@ yet ship in the upcoming release or aren't built on their own.
 | sonic-system-stats | 6.7.3 | 6.7.3 |
 | sonic-terminal | 26.04.3.1 | 6.7.4 |
 | sonic-terminal-tools | 6.7.3 | 6.7.3 |
-| sonic-text-editor | none | Upcoming |
+| sonic-text-editor | 26.12.0 | 6.8.4 |
 | sonic-theme-sdk | 6.8.0 | 6.8.0 |
 | sonic-thunderbolt | 6.7.3 | 6.7.3 |
 | sonic-tv-interface | 6.7.5 | 6.7.5 |
