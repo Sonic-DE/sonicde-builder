@@ -41,6 +41,15 @@ A package counts as added in the release where it first shipped as a SonicDE
 package. The [package index](#package-index) at the end lists every package with its
 first release.
 
+## Upcoming release
+
+### Dependency changes
+
+- **sonic-text-editor** (26.12.0.1) now depends on system **KDSingleApplication**
+  (`KDSingleApplication-qt6`, MIT license) instead of bundling `3rdparty/SingleApplication`.
+  Add `kdsingleapplication` (Arch/Artix/FreeBSD), `dev-libs/kdsingleapplication` (Gentoo),
+  or `libkdsingleapplication-qt6-dev` (Debian/Devuan) to its build and runtime dependencies.
+
 ## 6.8.4 (December 2026)
 
 Frameworks 6.33.0, System 26.12.0.

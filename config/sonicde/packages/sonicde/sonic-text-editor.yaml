@@ -29,6 +29,7 @@ build-depends:
     - os-installed/qt6keychain
 
 depends:
+    - os-installed/kdsingleapplication
     - sonicde/sonic-frameworks-addons-downloader
     - sonicde/sonic-frameworks-archive
     - sonicde/sonic-frameworks-core-addons

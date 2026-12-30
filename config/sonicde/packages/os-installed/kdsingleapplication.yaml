@@ -1,0 +1,8 @@
+provides: sys/kdsingleapplication
+type: system
+cmake-packages: KDSingleApplication-qt6
+platform-packages:
+    debian: libkdsingleapplication-qt6-dev
+    devuan: libkdsingleapplication-qt6-dev
+    arch: kdsingleapplication
+    freebsd: kdsingleapplication
