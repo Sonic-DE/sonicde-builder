@@ -45,6 +45,8 @@ first release.
 
 ### Dependency changes
 
+- **sonic-screenies** (6.8.4.1) no longer depends on **OpenCV** (`opencv`,
+  `media-libs/opencv`, `libopencv-dev`); drop it from build and runtime dependencies.
 - **sonic-text-editor** (26.12.0.1) now depends on system **KDSingleApplication**
   (`KDSingleApplication-qt6`, MIT license) instead of bundling `3rdparty/SingleApplication`.
   Add `kdsingleapplication` (Arch/Artix/FreeBSD), `dev-libs/kdsingleapplication` (Gentoo),

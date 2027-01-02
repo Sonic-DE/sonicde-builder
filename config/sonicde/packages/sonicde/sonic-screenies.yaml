@@ -26,7 +26,6 @@ buildsystem: cmake
 
 build-depends:
     - sonicde/sonic-frameworks-cmake-modules
-    - os-installed/opencv
     - os-installed/libpulse
     - os-installed/libxcb
     - os-installed/libavcodec
